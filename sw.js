@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para abrir sem internet. Cotações sempre vêm da rede.
-const VERSAO = 'carteira-v5';
+const VERSAO = 'carteira-v6';
 const ARQUIVOS = ['./', 'index.html', 'painel.html', 'dash-shim.js', 'ds.css', 'vendor/d3.min.js',
   'vendor/fonts/outfit-latin-300-normal.woff2', 'vendor/fonts/outfit-latin-400-normal.woff2', 'vendor/fonts/outfit-latin-500-normal.woff2',
   'vendor/fonts/outfit-latin-600-normal.woff2', 'vendor/fonts/lucide.woff2', 'manifest.webmanifest',
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // Rede primeiro (pega versões novas do app); sem rede, usa o cache.
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' }) // confere no servidor; sem isso o navegador usa cópias de até 10 min
       .then((r) => { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(e.request, copia)); return r; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

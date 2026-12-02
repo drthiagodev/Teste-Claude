@@ -111,6 +111,7 @@
         <input class="cp-input" id="inp-sheet" type="text" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…">
       </label>
       <div id="info-dados" class="info"></div>
+      <p class="info">Versão do app: 6 (02/12/2026)</p>
     </div>
     <div class="cp-dlg__foot">
       <label class="cp-btn cp-btn--primary cp-btn--block"><i class="cp-icon icon-upload"></i>Importar pacote de dados (.json)
@@ -294,7 +295,7 @@
     };
 
     try {
-      const html = await (await fetch('painel.html')).text();
+      const html = await (await fetch('painel.html', { cache: 'no-cache' })).text();
       const pacote = await app.iniciar(html);
       privado.aplicar();
       await infoDados();
