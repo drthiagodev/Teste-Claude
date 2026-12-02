@@ -219,7 +219,9 @@
         el.textContent = s.textContent;
         root.appendChild(el);
       }
-      new MutationObserver(agendar).observe(root, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+      // Seções e abas mostradas/ocultadas pedem redesenho; o balão (.tip) dos gráficos não, senão ele some ao aparecer.
+      new MutationObserver((rs) => { if (rs.some((r) => !r.target.classList.contains('tip'))) agendar(); })
+        .observe(root, { attributes: true, attributeFilter: ['hidden'], subtree: true });
       let largura = window.innerWidth;
       window.addEventListener('resize', () => { if (window.innerWidth !== largura) { largura = window.innerWidth; agendar(); } });
 
