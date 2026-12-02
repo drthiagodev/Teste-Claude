@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para abrir sem internet. Cotações sempre vêm da rede.
-const VERSAO = 'carteira-v6';
+const VERSAO = 'carteira-v7';
 const ARQUIVOS = ['./', 'index.html', 'painel.html', 'dash-shim.js', 'ds.css', 'vendor/d3.min.js',
   'vendor/fonts/outfit-latin-300-normal.woff2', 'vendor/fonts/outfit-latin-400-normal.woff2', 'vendor/fonts/outfit-latin-500-normal.woff2',
   'vendor/fonts/outfit-latin-600-normal.woff2', 'vendor/fonts/lucide.woff2', 'manifest.webmanifest',
