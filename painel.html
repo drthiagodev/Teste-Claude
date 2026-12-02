@@ -176,7 +176,7 @@
 <section class="cp-card" id="pv-mensal">
 <header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-column"></i></span><div><h2 class="cp-card__title">Proventos por mês</h2></div></div></header>
 <div class="bar"><div class="grp"><div class="seg" role="group" aria-label="Período"><button type="button" class="t" data-per="12M" aria-pressed="true">12 meses</button><button type="button" class="t" data-per="YTD" aria-pressed="false">No ano</button><button type="button" class="t" data-per="ANO" aria-pressed="false">Ano</button><button type="button" class="t" data-per="ALL" aria-pressed="false">Tudo</button></div><span class="cp-select"><select data-draw="anos" data-source="proventos_b3" aria-label="Ano"></select><i class="cp-icon icon-chevron-down"></i></span></div><span class="det" data-draw="per-label" data-source="proventos_b3">—</span></div><div class="chart" data-draw="pv-bars" data-source="proventos_b3 lancamentos"></div>
-<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Cada barra soma ações (base) e FIIs (topo). Toque numa barra para ver o valor e quem pagou (e filtrar o histórico abaixo por aquele mês); toque de novo para esconder.</span></p>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Cada barra soma ações (base) e FIIs (topo). Encoste o dedo numa barra para ver o valor e quem pagou; deslize sem soltar para ir mês a mês. No computador, clicar numa barra filtra o histórico abaixo.</span></p>
 </section>
 <section class="cp-card" id="pv-ativos">
 <header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-layers"></i></span><div><h2 class="cp-card__title">Por ativo</h2></div></div></header>
@@ -846,9 +846,8 @@ window.CPbars = (el, P, clickable) => {
   const step = Math.ceil(M.length / Math.max(1, Math.floor(W / 46)));
   M.forEach((r, i) => { if (i % step === 0 || i === M.length - 1) svg.append('text').attr('x', x(r.m) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(CPF.MES[+r.m.slice(5) - 1] + (M.length > 12 ? '/' + r.m.slice(2, 4) : '')); });
   const tip = CPtip(el);
-  // 1º toque (ou clique) numa barra: mostra o valor e filtra o histórico abaixo. 2º toque na mesma barra: esconde e tira o filtro.
-  // Tocar fora do gráfico esconde. A página nunca rola sozinha. Com mouse, passar por cima também mostra.
-  let aberto = null;
+  // Dedo: encostar mostra o valor do mês sob o dedo; deslizar sem soltar vai mostrando mês a mês; soltar esconde.
+  // Mouse: passar por cima mostra; clicar filtra o histórico abaixo (a página não rola).
   const mostra = (ev, r) => {
     tip.hidden = false; tip.replaceChildren();
     const h = document.createElement('div'); h.className = 'h'; h.textContent = CPF.MES[+r.m.slice(5) - 1] + '/' + r.m.slice(0, 4) + ' · ' + CPF.brl(r.a + r.f); tip.append(h);
@@ -857,21 +856,32 @@ window.CPbars = (el, P, clickable) => {
     const tw = tip.offsetWidth, cx = x(r.m);
     tip.style.left = Math.max(4, Math.min(W - tw - 4, cx > W / 2 ? cx - tw - 8 : cx + x.bandwidth() + 8)) + 'px';
   };
-  const filtra = (m) => {
-    if (!clickable) return;
-    CP.mes = m;
-    document.querySelectorAll('#pv-mes-limpa').forEach((b) => { b.hidden = !m; }); dash.draw('mes-label');
-    dash.draw('pv-hist'); dash.draw('pv-hist-n');
+  const svgEl = svg.node();
+  const mesNo = (ev) => {
+    const b = svgEl.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width;
+    let k = Math.floor((px - mg.l - x.step() * x.paddingOuter()) / x.step());
+    k = Math.max(0, Math.min(M.length - 1, k));
+    return M[k];
   };
-  el._fecha = () => { aberto = null; tip.hidden = true; };
-  g.on('pointerenter', (ev, r) => { if (ev.pointerType === 'mouse' && !aberto) mostra(ev, r); })
-    .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse' && !aberto) tip.hidden = true; })
-    .on('contextmenu', (ev) => ev.preventDefault())
-    .on('click', (ev, r) => {
-      if (aberto === r.m) { el._fecha(); filtra(null); return; }
-      aberto = r.m; mostra(ev, r); filtra(r.m);
-    });
-  if (!el.dataset.fora) { el.dataset.fora = '1'; document.addEventListener('pointerdown', (ev) => { if (!el.contains(ev.target) && el._fecha) el._fecha(); }); }
+  let atual = null;
+  const segue = (ev) => { const r = mesNo(ev); if (r && r !== atual) { atual = r; mostra(ev, r); } };
+  const solta = () => { atual = null; tip.hidden = true; };
+  svgEl.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'mouse') return;
+    try { svgEl.setPointerCapture(ev.pointerId); } catch (e) { /* ignora */ }
+    atual = null; segue(ev);
+  });
+  svgEl.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' || atual) segue(ev); });
+  svgEl.addEventListener('pointerup', (ev) => { if (ev.pointerType !== 'mouse') solta(); });
+  svgEl.addEventListener('pointercancel', solta);
+  svgEl.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') solta(); });
+  svgEl.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  if (clickable) g.on('click', (ev, r) => {
+    if (ev.pointerType && ev.pointerType !== 'mouse') return;
+    CP.mes = r.m;
+    document.querySelectorAll('#pv-mes-limpa').forEach((b) => { b.hidden = false; }); dash.draw('mes-label');
+    dash.draw('pv-hist'); dash.draw('pv-hist-n');
+  });
 };
 dash.draw('pv-bars', (el) => CPbars(el, CPprov(), true));
 dash.draw('g-prov', (el) => { const s = CP.per; CP.per = '12M'; const P = CPprov(); CP.per = s; CPbars(el, P, false); });
