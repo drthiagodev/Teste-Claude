@@ -4,9 +4,10 @@ App instalável (PWA) que roda o painel **Carteira Pessoal** do Claude fora do C
 
 ## Como funciona
 
-- `painel.html` é cópia **sem alterações** da página do painel. Para atualizar o app depois de mudar o painel, basta substituir este arquivo.
+- `painel.html` parte do painel do Claude, com o mesmo cálculo e os mesmos dados, mas redesenhado no design system **Carteira Pessoal** (cartões de destaque, painéis laterais, ícones). Ele já diverge do original: mudanças no painel do Claude precisam ser trazidas à mão.
+- `ds.css` reúne tokens, componentes e layout do design system; fontes (Outfit e ícones Lucide) ficam em `vendor/fonts` para o app abrir sem internet.
 - `dash-shim.js` recria no navegador as funções que o painel usa no Claude (`dash.data`, `draw`, `calc`, `loader`, `colors`, `setLink`).
-- `index.html` é a casca: barra com **Atualizar** e **Dados**, cores claro/escuro e ajustes de toque.
+- `index.html` é a casca: barra lateral (computador) ou barra inferior (celular), cabeçalho com **Atualizar**, **Dados**, ocultar valores e tema claro/escuro (claro por padrão; a escolha fica salva).
 - `sw.js` guarda os arquivos para o app abrir sem internet.
 
 ## Dados

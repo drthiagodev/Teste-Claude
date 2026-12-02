@@ -1,114 +1,85 @@
 <meta name="dash-one-writer">
 <style>
-.cp{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
-.cp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
-.cp .lead{color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0}
-.cp .lead b{color:var(--color-fg);font-weight:600}
-.cp .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--color-border-line)}
-.cp .tabs button{border:0;background:transparent;color:var(--color-fg-muted);font:inherit;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.cp .tabs button[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
-.cp .tabs button:focus-visible,.cp button.t:focus-visible{outline:2px solid var(--color-fg-muted);outline-offset:2px}
-.cp section.page{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
-.cp .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--cds-gap-md)}
-.cp .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.cp .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.cp .big{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
-.cp .det{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
-.cp .up{color:var(--color-ok)} .cp .down{color:var(--color-bad)}
-.cp h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
-.cp .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 var(--cds-gap-md)}
-.cp .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
-.cp .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cp button.t{border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg-muted);border-radius:999px;padding:4px 11px;font:inherit;font-size:var(--cds-font-size-caption);cursor:pointer}
-.cp button.t[aria-pressed=true]{color:var(--color-fg);border-color:var(--color-fg-muted);background:var(--color-bg)}
-.cp select,.cp input[type=search]{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg)}
-.cp .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
-.cp .chart{position:relative;min-height:240px}
-.cp .chart svg{display:block}
-.cp .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;min-width:11rem;top:4px;z-index:2}
-.cp .tip .h{color:var(--cds-text-secondary);margin-bottom:2px}
-.cp .tip .l{display:flex;justify-content:space-between;gap:var(--cds-gap-md)}
-.cp .alloc{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center}
-.cp .donut{width:160px;height:160px;flex:none}
-.cp .alloc .scroll{flex:1;min-width:15rem}
-.cp table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
-.cp th{text-align:left;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;background:var(--color-panel);position:sticky;top:0}
-.cp th.s{cursor:pointer;user-select:none}
-.cp td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.cp tbody tr:last-child td{border-bottom:0}
+/* Painel no design system: os componentes cp-* vêm de ds.css; aqui só o que os desenhos d3 geram. */
+.cp{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cp .mb{margin-bottom:12px}
+.cp .up{color:var(--ok)} .cp .down{color:var(--bad)}
 .cp .r{text-align:right} .cp .c{text-align:center}
-.cp .scroll{overflow-x:auto}
-.cp .tall{max-height:32rem;overflow:auto}
-.cp tr.clk{cursor:pointer} .cp tr.clk:hover td,.cp tr.clk.on td{background:var(--color-bg)} .cp tr.det-mes>td{padding:4px 8px 12px 24px;background:var(--color-bg)} .cp tr.det-mes th{background:var(--color-bg);position:static}
-.cp .pill{padding:2px 7px;border-radius:999px;background:var(--color-bg);color:var(--color-fg-muted)}
-.cp .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle}
-.cp .wbar{display:inline-block;height:6px;border-radius:3px;background:var(--cds-chart-muted);vertical-align:middle;margin-right:6px}
-.cp .pend{margin:0;padding-left:1.2em;font-size:var(--cds-font-size-body);display:flex;flex-direction:column;gap:6px}
-.cp .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md);min-height:3.6rem}
-.cp .cmp > div{border-top:2px solid var(--c);padding-top:6px;font-variant-numeric:tabular-nums}
-.cp .cmp .n{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.cp .cmp .v{font-size:var(--cds-font-size-heading)}
-.cp .cmp .d{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cp .tall{max-height:30rem}
+.cp .mid{max-height:20rem;margin-top:12px}
+.cp button.t{display:inline-flex;align-items:center;gap:7px;height:var(--control-sm);padding:0 13px;border-radius:var(--radius-pill);border:1px solid var(--border);background:transparent;color:var(--text-muted);font:500 var(--text-caption)/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:background var(--dur-fast),color var(--dur-fast)}
+.cp button.t:hover{color:var(--text);border-color:var(--border-strong)}
+.cp button.t:active{transform:scale(.97)}
+.cp button.t[aria-pressed=true]{color:var(--text-inverse);background:var(--surface-inverse);border-color:transparent}
 .cp button.t[aria-pressed=false] .sw{opacity:.3}
-.cp button.t:disabled{cursor:default}
-.cp .tipos{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.cp .tipos b{color:var(--color-fg);font-weight:500}
-.cp [data-dash-source-state=refreshing]{opacity:.5;transition:opacity var(--cds-dur-slow)}
-.cp [data-dash-source-state=empty]{color:transparent}
+.cp button.t:disabled{cursor:default;transform:none}
+.cp button.t:focus-visible,.cp [data-go]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cp .seg{display:inline-flex;gap:2px;padding:4px;border-radius:var(--radius-pill);background:var(--surface-1);border:1px solid var(--border);max-width:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
+.cp .seg::-webkit-scrollbar{display:none}
+.cp .seg button.t{border:0;height:30px;padding:0 14px;font-size:13px}
+.cp .cp-card__head{flex-wrap:wrap}
+.cp .sw{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.cp .wbar{display:inline-block;height:6px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-right:8px}
+.cp .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:var(--radius-pill);font:500 12px/1.2 var(--font-body);background:var(--surface-3);color:var(--text-muted);white-space:nowrap}
+.cp .pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.cp .pill.up{background:var(--ok-soft);color:var(--ok)} .cp .pill.down{background:var(--bad-soft);color:var(--bad)}
+.cp .chart{position:relative;min-height:240px;min-width:0}
+.cp .chart svg{display:block;overflow:visible;font-family:var(--font-body)}
+.cp .tip{position:absolute;top:4px;z-index:2;pointer-events:none;min-width:11rem;background:var(--surface-float);backdrop-filter:blur(var(--blur-chrome));-webkit-backdrop-filter:blur(var(--blur-chrome));border:1px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-popover);padding:10px 12px;font:var(--type-caption);font-variant-numeric:tabular-nums;color:var(--text)}
+.cp .tip .h{color:var(--text-muted);margin-bottom:4px}
+.cp .tip .l{display:flex;justify-content:space-between;gap:12px;padding:1px 0}
+.cp .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:12px;margin-top:14px;min-height:3.6rem}
+.cp .cmp>div{border-top:2px solid var(--c,var(--accent));padding-top:8px;font-variant-numeric:tabular-nums;min-width:0}
+.cp .cmp .n{font:var(--type-caption);color:var(--text-muted)}
+.cp .cmp .v{font:400 20px/1.3 var(--font-display);color:var(--text)}
+.cp .cmp .v.up{color:var(--ok)} .cp .cmp .v.down{color:var(--bad)}
+.cp .cmp .d{font:var(--type-caption);color:var(--text-muted)}
+.cp .cp-table tr.clk{cursor:pointer}
+.cp .cp-table tr.clk:hover td,.cp .cp-table tr.clk.on td{background:var(--surface-3)}
+.cp .cp-table tr.det-mes>td{background:var(--surface-2);padding:6px 10px 14px 24px;border-radius:0 0 12px 12px}
+.cp .cp-table tr.det-mes table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cp .cp-table tr.det-mes th{background:transparent;padding:6px 10px}
+.cp .cp-table tr.det-mes td{background:transparent;padding:6px 10px;border-radius:0}
+.cp .heat td.c,.cp .heat td.r{font-variant-numeric:tabular-nums}
+.cp .heat td:first-child{background:none;color:var(--text-muted);text-align:left}
+.cp .heat td:empty{background:none}
+.cp .heat th.r,.cp .heat td.r{text-align:right;background:none}
+.cp .cp-search input{width:9.5rem}
+.cp .grp .cp-search{flex:1;min-width:0;max-width:20rem}
+.cp .grp .cp-search input{width:100%}
+.cp .cp-item__meta .cp-delta{opacity:1}
+.cp .cp-tile .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp .cp-table td .asset{white-space:normal;min-width:7.5rem;max-width:11rem;line-height:1.25}
+.cp .cp-tile__detail{text-wrap:pretty}
+.cp .cp-tile--hero .cp-segs,.cp .cp-tile--hero .cp-tickbar{max-width:30rem}
+.cp .kpi .chart{min-height:200px}
+.cp .cp-tile:not(.cp-tile--hero) .cp-segs__it{min-width:0}
+@media(max-width:860px){.cp .tall{max-height:26rem}.cp .cp-card__head>.cp-search{width:100%}.cp .cp-card__head>.cp-search input{width:100%}}
 </style>
-
 <div class="cp">
-  <header>
-    <h1>Carteira Pessoal</h1>
-    <p class="lead">Patrimônio de <b data-draw="h-pat" data-source="resumo" data-field="patrimonio" data-row="0">—</b>, com resultado de <b data-draw="h-res" data-source="resumo" data-field="resultado_pct" data-row="0">—</b> sobre o custo. Cotações do último fechamento.</p>
-  </header>
+<section class="page" id="geral">
+<div class="tiles">
+<div class="cp-tile cp-tile--hero has-decor" data-draw="vg-hero" data-source="resumo"><span class="cp-tile__decor"><i></i><i></i><i></i></span><span class="cp-tile__label"><span class="lbl">Patrimônio</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="vg-ativos" data-source="resumo alocacao"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-layers"></i></span><span class="lbl">Ativos em carteira</span><span class="cp-tile__action"><button type="button" class="cp-btn cp-btn--sm cp-btn--icon " data-go="patrimonio" aria-label="Abrir patrimonio"><i class="cp-icon icon-arrow-up-right"></i></button></span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--glow" data-draw="vg-prov" data-source="resumo"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-coins"></i></span><span class="lbl">Proventos, 12 meses</span><span class="cp-tile__action"><button type="button" class="cp-btn cp-btn--sm cp-btn--icon cp-btn--primary" data-go="proventos" aria-label="Abrir proventos"><i class="cp-icon icon-arrow-up-right"></i></button></span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+</div>
+<div class="split"><div class="col">
+<section class="cp-card" id="g-prov">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-column"></i></span><div><h2 class="cp-card__title">Proventos por mês</h2></div></div><button type="button" class="cp-btn cp-btn--sm" data-go="proventos">Ver proventos →</button></header>
+<div class="kpi"><div><div class="kpi__n"><small>R$</small><span class="priv" data-draw="vg-kpi" data-source="resumo">—</span></div><div class="kpi__l">Recebido nos últimos 12 meses</div></div><div class="chart" data-draw="g-prov" data-source="proventos_b3 lancamentos" style="min-height:200px"></div></div>
 
-  <nav class="tabs" role="tablist" aria-label="Seções">
-    <button role="tab" data-tab="geral" aria-selected="true">Visão geral</button>
-    <button role="tab" data-tab="patrimonio" aria-selected="false">Patrimônio</button>
-    <button role="tab" data-tab="rentabilidade" aria-selected="false">Rentabilidade</button>
-    <button role="tab" data-tab="proventos" aria-selected="false">Proventos</button>
-    <button role="tab" data-tab="transacoes" aria-selected="false">Transações</button>
-    <button role="tab" data-tab="ir" aria-selected="false">IR</button>
-  </nav>
+</section>
+<section class="cp-card" id="g-top">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-wallet"></i></span><div><h2 class="cp-card__title">Maiores posições</h2></div></div><button type="button" class="cp-btn cp-btn--sm" data-go="patrimonio">Ver posições →</button></header>
+<div class="cp-table-wrap"><table class="cp-table" data-source="posicoes" data-row-key="ativo">
+<thead><tr><th>Ativo</th><th class="r">Saldo</th><th class="r">Resultado</th><th>Peso</th></tr></thead>
+<tbody data-draw="top10"></tbody>
+</table></div>
 
-  <!-- VISÃO GERAL -->
-  <section class="page" id="geral">
-    <div class="tiles">
-      <div class="card"><span class="lab">Patrimônio</span><span class="big" data-draw="k-pat" data-source="resumo" data-field="patrimonio" data-row="0" data-fetchpriority="high">—</span><span class="det"><span data-draw="k-n" data-source="resumo" data-field="n_ativos" data-row="0">—</span> ativos</span></div>
-      <div class="card"><span class="lab">Custo de aquisição</span><span class="big" data-draw="k-custo" data-source="resumo" data-field="custo" data-row="0">—</span><span class="det">Pelo preço médio dos lançamentos</span></div>
-      <div class="card"><span class="lab">Resultado</span><span class="big" data-draw="k-res" data-source="resumo" data-field="resultado" data-row="0">—</span><span class="det"><span data-draw="k-resp" data-source="resumo" data-field="resultado_pct" data-row="0">—</span> sobre o custo</span></div>
-      <div class="card"><span class="lab">Proventos, últimos 12 meses</span><span class="big" data-draw="k-prov" data-source="resumo" data-field="proventos_12m" data-row="0">—</span><span class="det">Média de <span data-draw="k-provm" data-source="resumo" data-field="proventos_media_12m" data-row="0">—</span> por mês</span></div>
-    </div>
-    <div class="grid2">
-      <section class="card" id="g-aloc">
-        <h2>Alocação por classe</h2>
-        <p class="note">Peso de cada classe no patrimônio.</p>
-        <div class="alloc">
-          <div class="donut" data-draw="donut" data-source="alocacao"></div>
-          <div class="scroll"><table data-source="alocacao" data-row-key="classe">
-            <thead><tr><th data-field="classe">Classe</th><th class="r" data-field="saldo">Saldo</th><th class="r" data-field="peso">Peso</th></tr></thead>
-            <tbody data-draw="aloc-mini"></tbody>
-          </table></div>
-        </div>
-      </section>
-      <section class="card" id="g-top">
-        <h2>Maiores posições</h2>
-        <p class="note">As dez maiores, pelo saldo.</p>
-        <div class="scroll"><table data-source="posicoes" data-row-key="ativo">
-          <thead><tr><th data-field="ativo">Ativo</th><th class="r" data-field="saldo">Saldo</th><th class="r" data-field="resultado_pct">Resultado</th><th data-field="peso">Peso</th></tr></thead>
-          <tbody data-draw="top10"></tbody>
-        </table></div>
-      </section>
-    </div>
-    <section class="card" id="g-prov">
-      <h2>Proventos por mês</h2>
-      <p class="note">Últimos 12 meses. Detalhes na aba Proventos.</p>
-      <div class="chart" data-draw="g-prov" data-source="proventos_b3 lancamentos"></div>
-    </section>
-    <section class="card" id="g-pend">
-      <h2>Pendências dos dados</h2>
-      <ul class="pend">
+</section>
+<section class="cp-card" id="g-pend">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-triangle-alert"></i></span><div><h2 class="cp-card__title">Pendências dos dados</h2></div></div><span class="det" id="pend-n"></span></header>
+<ul class="pend">
         <li>RDCs do Sicoob aparecem pelo valor atual dos recibos enviados por você; os dois que venceram em 2026 entram com a data de aplicação do seu extrato bancário.</li>
         <li>Tesouro Direto aparece pelo saldo da corretora em 08/11/2026.</li>
         <li>Exterior e cripto vêm do Status Invest e ainda não foram conferidos com as corretoras.</li>
@@ -120,220 +91,180 @@
         <li>Preços oficiais da B3 vão até 06/11/2026; depois disso, a rentabilidade usa o Google Finance.</li>
         <li>Divergências com a declaração de 2026 (EGIE3, VRTA11, ALUP11, ITUB3, SOJA3 e o prejuízo de FII de outubro) ficam para a próxima declaração.</li>
       </ul>
-    </section>
-  </section>
 
-  <!-- PATRIMÔNIO -->
-  <section class="page" id="patrimonio" hidden>
-    <section class="card" id="p-evol">
-      <h2>Evolução do patrimônio</h2>
-      <p class="note">Patrimônio no fim de cada mês (última sexta), dividido em aporte próprio acumulado (compras menos vendas, descontados os proventos reinvestidos) e rendimento acumulado (valorização mais proventos). Passe o dedo ou o mouse sobre um mês para ver o detalhe.</p>
-      <div class="bar"><div class="grp" role="group" aria-label="Período">
-        <button class="t" data-pper="12" aria-pressed="false">12M</button>
-        <button class="t" data-pper="60" aria-pressed="false">5 anos</button>
-        <button class="t" data-pper="ALL" aria-pressed="true">Tudo</button>
-      </div><span class="det" data-draw="p-evol-leg" data-source="rent_mensal"></span></div>
-      <div class="chart" data-draw="p-evol" data-source="rent_mensal" style="min-height:260px"></div>
-      <div class="scroll" style="max-height:320px"><table data-source="rent_mensal">
-        <thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte no mês</th><th class="r">Rendimento no mês</th><th class="r">Rentab. no mês</th><th class="r">Aporte acumulado</th><th class="r">Rendimento acumulado</th></tr></thead>
-        <tbody data-draw="p-evol-t"></tbody>
-      </table></div>
-    </section>
-    <section class="card" id="p-classes">
-      <h2>Composição por classe</h2>
-      <p class="note">Saldo, custo e resultado de cada classe.</p>
-      <div class="scroll"><table data-source="alocacao" data-row-key="classe">
-        <thead><tr><th data-field="classe">Classe</th><th class="r" data-field="saldo">Saldo</th><th class="r" data-field="peso">Peso</th><th class="r" data-field="custo">Custo</th><th class="r" data-field="resultado">Resultado</th><th class="r" data-field="resultado_pct">Resultado %</th><th data-field="n">Ativos</th></tr></thead>
-        <tbody data-draw="aloc-full"></tbody>
-      </table></div>
-    </section>
-    <section class="card" id="p-posicoes">
-      <h2>Posições</h2>
-      <p class="note">Toque no título de uma coluna para ordenar. Exterior: preços em US$, saldo e resultado convertidos pelo dólar de hoje.</p>
-      <div class="bar">
-        <div class="grp" role="group" aria-label="Classe">
-          <button class="t" data-cls="" aria-pressed="true">Todas</button>
-          <button class="t" data-cls="Ações" aria-pressed="false">Ações</button>
-          <button class="t" data-cls="FIIs" aria-pressed="false">FIIs</button>
-          <button class="t" data-cls="Tesouro" aria-pressed="false">Tesouro</button>
-          <button class="t" data-cls="Renda fixa" aria-pressed="false">Renda fixa</button>
-          <button class="t" data-cls="Exterior" aria-pressed="false">Exterior</button>
-          <button class="t" data-cls="Cripto" aria-pressed="false">Cripto</button>
-        </div>
-        <input type="search" id="pos-busca" placeholder="Buscar ativo" aria-label="Buscar ativo">
-      </div>
-      <div class="scroll tall"><table data-source="posicoes" data-row-key="ativo" id="pos-table">
-        <thead><tr>
-          <th class="s" data-sort="ativo" data-field="ativo">Ativo</th>
-          <th class="s" data-sort="classe" data-field="classe">Classe</th>
-          <th class="s r" data-sort="qtd" data-field="qtd">Qtd.</th>
-          <th class="s r" data-sort="pm" data-field="pm">Preço médio</th>
-          <th class="s r" data-sort="preco" data-field="preco">Preço atual</th>
-          <th class="s r" data-sort="saldo" data-field="saldo">Saldo</th>
-          <th class="s r" data-sort="custo_brl" data-field="custo_brl">Custo</th>
-          <th class="s r" data-sort="resultado" data-field="resultado">Resultado</th>
-          <th class="s r" data-sort="resultado_pct" data-field="resultado_pct">Resultado %</th>
-          <th class="s" data-sort="peso" data-field="peso">Peso</th>
-          <th data-field="fonte_preco">Preço por</th>
-        </tr></thead>
-        <tbody data-draw="pos"></tbody>
-      </table></div>
-    </section>
-  </section>
-
-  <!-- RENTABILIDADE -->
-  <section class="page" id="rentabilidade" hidden>
-    <section class="card" id="r-ativos">
-      <h2>Retorno por ativo</h2>
-      <p class="note">Valorização sobre o custo e proventos recebidos pelo ativo. Retorno total = (resultado + proventos) ÷ custo.</p>
-      <div class="scroll tall"><table data-source="retorno" data-row-key="ativo" id="ret-table">
-        <thead><tr><th class="s" data-rsort="ativo" data-field="ativo">Ativo</th><th class="s" data-rsort="classe" data-field="classe">Classe</th><th class="s r" data-rsort="custo_brl" data-field="custo_brl">Custo</th><th class="s r" data-rsort="resultado" data-field="resultado">Valorização</th><th class="s r" data-rsort="proventos" data-field="proventos">Proventos</th><th class="s r" data-rsort="retorno_total" data-field="retorno_total">Retorno total</th><th class="s r" data-rsort="retorno_total_pct" data-field="retorno_total_pct">Retorno total %</th></tr></thead>
-        <tbody data-draw="ret"></tbody>
-      </table></div>
-    </section>
-    <section class="card" id="r-hist">
-      <h2>Carteira contra índices</h2>
-      <p class="note">Rentabilidade acumulada semana a semana pelo método de cotas: aportes e vendas não contam como ganho, e os proventos recebidos contam. Clique e arraste no gráfico para ver a rentabilidade entre duas datas.</p>
-      <div class="bar">
-        <div class="grp" role="group" aria-label="Índices">
-          <button class="t" data-ser="carteira" aria-pressed="true" disabled><i class="sw" data-sw="0"></i>Carteira</button>
-          <button class="t" data-ser="ibov" aria-pressed="true"><i class="sw" data-sw="1"></i>Ibovespa</button>
-          <button class="t" data-ser="ipca6" aria-pressed="true"><i class="sw" data-sw="2"></i>IPCA + 6%</button>
-          <button class="t" data-ser="ipca" aria-pressed="false"><i class="sw" data-sw="6"></i>IPCA</button>
-          <button class="t" data-ser="selic" aria-pressed="false"><i class="sw" data-sw="3"></i>Selic (≈ CDI)</button>
-          <button class="t" data-ser="spx" aria-pressed="false"><i class="sw" data-sw="4"></i>S&amp;P 500</button>
-          <button class="t" data-ser="usd" aria-pressed="false"><i class="sw" data-sw="5"></i>Dólar</button>
-          <button class="t" data-ser="m2" aria-pressed="false"><i class="sw" data-sw="m"></i>M2</button>
-        </div>
-        <div class="grp">
-          <div class="grp" role="group" aria-label="Moeda"><button class="t" data-moeda="BRL" aria-pressed="true">R$</button><button class="t" data-moeda="USD" aria-pressed="false">US$</button><button class="t" data-moeda="REAL" aria-pressed="false">Deflacionado</button></div>
-          <div class="grp" role="group" aria-label="Período">
-            <button class="t" data-rper="3" aria-pressed="false">3M</button>
-            <button class="t" data-rper="YTD" aria-pressed="false">No ano</button>
-            <button class="t" data-rper="12" aria-pressed="true">12M</button>
-            <button class="t" data-rper="60" aria-pressed="false">5 anos</button>
-            <button class="t" data-rper="ALL" aria-pressed="false">Tudo</button>
-          </div>
-        </div>
-      </div>
-      <div class="bar"><div class="grp"><i class="sw" data-sw="7"></i><input type="search" id="r-ativo" list="r-ativos" placeholder="Comparar com um ativo (ex.: ITUB3)" aria-label="Comparar com um ativo"><datalist id="r-ativos" data-draw="r-ativos" data-source="precos_semanais_1 precos_semanais_2"></datalist></div><span class="det" data-draw="r-ativo-msg" data-source="precos_semanais_1 precos_semanais_2">—</span></div>
-      <div class="chart" data-draw="r-linha" data-source="rent_mensal precos_semanais_1 precos_semanais_2" style="min-height:300px"></div>
-      <div class="bar" style="margin:var(--cds-gap-sm) 0 0"><span class="det" data-draw="r-sel" data-source="rent_mensal">—</span><button class="t" id="r-limpa" aria-pressed="true" hidden>Limpar seleção ×</button></div>
-      <div class="cmp" data-draw="r-cmp" data-source="rent_mensal"></div>
-      <p class="det">Em US$, cada série é convertida pelo dólar de cada semana, e o dólar sai da comparação. M2 é o saldo dos meios de pagamento amplos (Banco Central, série 27810), interpolado entre os fins de mês e mantido no último dado publicado. Deflacionado desconta o IPCA de cada série (rentabilidade real), e o IPCA sai da comparação. O ativo comparado mostra só a variação de preço (Google Finance, ajustado por desdobramentos), sem proventos. Tesouro entra pela curva implícita entre o valor aplicado e o saldo da corretora em 08/11/2026; RDCs do Sicoob pela curva até o valor atual do recibo; exterior e cripto pelos dados do Status Invest. Ações e FIIs usam o preço oficial da B3 (arquivos COTAHIST de 2019 a 2022 e 2024); nos demais anos, o Google Finance, com o ajuste de desdobramentos desfeito; sem nenhum dos dois, o preço da última operação.</p>
-    </section>
-    <section class="card" id="r-mes">
-      <h2>Rentabilidade mês a mês</h2>
-      <p class="note">Carteira, em %, com o ano fechado e o Ibovespa do mesmo ano.</p>
-      <div class="scroll"><table data-draw="r-heat" data-source="rent_mensal"></table></div>
-    </section>
-  </section>
-
-  <!-- PROVENTOS -->
-  <section class="page" id="proventos" hidden>
-    <div class="bar card">
-      <div class="grp" role="group" aria-label="Período">
-        <button class="t" data-per="12M" aria-pressed="true">Últimos 12 meses</button>
-        <button class="t" data-per="YTD" aria-pressed="false">No ano</button>
-        <button class="t" data-per="ANO" aria-pressed="false">Ano:</button>
-        <select data-draw="anos" data-source="proventos_b3" aria-label="Ano"></select>
-        <button class="t" data-per="ALL" aria-pressed="false">Tudo</button>
-      </div>
-      <span class="det" data-draw="per-label" data-source="proventos_b3">—</span>
-    </div>
-    <div class="tiles">
-      <div class="card"><span class="lab">Recebido no período</span><span class="big" data-draw="pv-total" data-source="proventos_b3">—</span><span class="det">Média mensal: <span data-draw="pv-media" data-source="proventos_b3">—</span></span></div>
-      <div class="card"><span class="lab">A receber</span><span class="big" data-draw="pv-receber" data-source="provisionados">—</span><span class="det">Provisionado na corretora em 08/11/2026, bruto</span></div>
-      <div class="card"><span class="lab">Por tipo, no período</span><div class="tipos" data-draw="pv-tipos" data-source="proventos_b3">—</div></div>
-    </div>
-    <section class="card" id="pv-mensal">
-      <h2>Proventos por mês</h2>
-      <p class="note">Cada barra soma ações (base) e FIIs (topo). Passe o dedo ou o mouse para ver quem pagou; toque para filtrar o histórico por aquele mês.</p>
-      <div class="chart" data-draw="pv-bars" data-source="proventos_b3 lancamentos"></div>
-    </section>
-    <section class="card" id="pv-calor">
-      <h2>Mês a mês</h2>
-      <p class="note">Total recebido em cada mês, com total e média de cada ano.</p>
-      <div class="scroll"><table data-draw="pv-heat" data-source="proventos_b3"></table></div>
-    </section>
-    <section class="card" id="pv-ativos">
-      <h2>Por ativo</h2>
-      <p class="note">DY: proventos por cota nos últimos 12 meses ÷ cotação atual. YoC: os mesmos proventos ÷ preço médio. Total no período segue o seletor acima. Ativos já vendidos saem desta lista, mas seus pagamentos continuam no histórico abaixo.</p>
-      <div class="scroll tall"><table data-source="prov_ativo" data-row-key="ativo">
-        <thead><tr><th data-field="ativo">Ativo</th><th data-field="classe">Classe</th><th class="r" data-field="qtd">Qtd.</th><th class="r" data-field="dy">DY</th><th class="r" data-field="yoc">YoC</th><th class="r" data-field="ultimo_valor">Último provento</th><th data-field="ultima_data">Data</th><th class="r">Total no período</th><th class="r" data-field="total_acumulado">Total acumulado</th><th class="r" data-field="a_receber">A receber</th></tr></thead>
-        <tbody data-draw="pv-ativo"></tbody>
-      </table></div>
-    </section>
-    <section class="card" id="pv-hist">
-      <h2>Histórico de proventos</h2>
-      <p class="note">Cada pagamento como registrado pela B3 (antes de 11/2019, pelo extrato da Clear), com a quantidade que você tinha e o valor por cota. No JCP, o total é o líquido creditado e o valor por cota é o bruto.</p>
-      <div class="bar">
-        <div class="grp" role="group" aria-label="Tipo">
-          <button class="t" data-tipo="" aria-pressed="true">Todos</button>
-          <button class="t" data-tipo="Dividendo" aria-pressed="false">Dividendos</button>
-          <button class="t" data-tipo="JCP" aria-pressed="false">JCP</button>
-          <button class="t" data-tipo="Rendimento" aria-pressed="false">Rendimentos</button>
-        </div>
-        <div class="grp">
-          <button class="t" id="pv-mes-limpa" aria-pressed="true" hidden><span data-draw="mes-label" data-source="proventos_b3">—</span> ×</button>
-          <input type="search" id="pv-busca" placeholder="Buscar ativo" aria-label="Buscar ativo">
-        </div>
-      </div>
-      <div class="scroll tall" data-source="proventos_b3"><table>
-        <thead><tr><th>Pagamento</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Valor por cota</th><th class="r">Total</th></tr></thead>
-        <tbody data-draw="pv-hist"></tbody>
-      </table></div>
-      <p class="det" data-draw="pv-hist-n" data-source="proventos_b3">—</p>
-    </section>
-  </section>
-
-  <!-- TRANSAÇÕES -->
-  <section class="page" id="transacoes" hidden>
-    <section class="card" id="t-lista">
-      <h2>Transações</h2>
-      <p class="note">Todas as compras, vendas e eventos, como no livro de lançamentos. A coluna Fonte diz de onde veio cada linha.</p>
-      <div class="bar">
-        <div class="grp">
-          <select id="t-cat" aria-label="Classe"><option value="">Todas as classes</option><option>Ações</option><option>FIIs</option><option>BDR</option><option>Tesouro</option><option>Renda fixa</option><option>Stocks</option><option>REITS</option><option>ETF Exterior</option><option>Criptomoedas</option><option>Direitos</option></select>
-          <select id="t-ord" aria-label="Operação"><option value="">Todas as operações</option><option>Compra</option><option>Venda</option><option>Bonificação</option><option>Desdobro</option><option>Incorporação</option><option>Conversão (E)</option><option>Conversão (S)</option><option>Restituição de capital</option></select>
-          <select data-draw="t-anos" data-source="lancamentos" aria-label="Ano"></select>
-        </div>
-        <input type="search" id="t-busca" placeholder="Buscar ativo" aria-label="Buscar ativo">
-      </div>
-      <div class="scroll tall"><table data-source="lancamentos" data-row-key="seq">
-        <thead><tr><th data-field="seq">Nº</th><th data-field="data">Data</th><th data-field="categoria">Classe</th><th data-field="ativo">Ativo</th><th data-field="ordem">Operação</th><th data-field="corretora">Corretora</th><th class="r" data-field="quantidade">Qtd.</th><th class="r" data-field="preco">Preço</th><th class="r" data-field="total">Total</th><th data-field="fonte">Fonte</th></tr></thead>
-        <tbody data-draw="t-rows"></tbody>
-      </table></div>
-      <p class="det" data-draw="t-n" data-source="lancamentos">—</p>
-    </section>
-  </section>
-
-  <!-- IR -->
-  <section class="page" id="ir" hidden>
-    <section class="card" id="ir-vendas">
-      <h2>Vendas por mês e limite de isenção</h2>
-      <p class="note">Vendas de ações no mercado à vista até R$ 20.000 no mês têm ganho isento. FIIs, BDRs e direitos não entram no limite: o ganho é tributado em qualquer valor. Ganho pelo preço médio dos lançamentos. Day trade (compra e venda do mesmo ativo no mesmo dia e corretora) fica fora do preço médio e do limite de isenção, em colunas próprias. Corretagem e taxas entram onde há nota de corretagem (2019). Clique num mês para ver as movimentações dele.</p>
-      <div class="bar"><div class="grp"><select data-draw="ir-anos" data-source="ir_vendas" aria-label="Ano"></select></div></div>
-      <div class="scroll tall"><table data-source="ir_vendas" data-row-key="mes">
-        <thead><tr><th data-field="mes">Mês</th><th class="r" data-field="vendas_acoes">Vendas de ações</th><th class="r" data-field="folga">Folga até R$ 20 mil</th><th class="r" data-field="ganho_acoes">Ganho em ações</th><th data-field="situacao">Situação</th><th class="r" data-field="vendas_fii">Vendas de FIIs</th><th class="r" data-field="ganho_fii">Ganho em FIIs</th><th class="r" data-field="vendas_outros">Outras vendas</th><th class="r" data-field="ganho_outros">Ganho em outras</th><th class="r" data-field="vendas_dt">Vendas day trade</th><th class="r" data-field="ganho_dt">Ganho day trade</th></tr></thead>
-        <tbody data-draw="ir-v" data-source="ir_vendas lancamentos"></tbody>
-      </table></div>
-    </section>
-    <section class="card" id="ir-pm">
-      <h2>Preço médio: 31/12/2025 e hoje</h2>
-      <p class="note">Custo de aquisição pelos lançamentos, na data da última declaração e agora. Exterior e cripto ficam para depois, porque usam o dólar PTAX de cada compra.</p>
-      <div class="scroll tall"><table data-source="ir_pm" data-row-key="ativo">
-        <thead><tr><th data-field="ativo">Ativo</th><th data-field="classe">Classe</th><th class="r" data-field="qtd_2025">Qtd. 31/12/2025</th><th class="r" data-field="pm_2025">PM 31/12/2025</th><th class="r" data-field="custo_2025">Custo 31/12/2025</th><th class="r" data-field="qtd_atual">Qtd. hoje</th><th class="r" data-field="pm_atual">PM hoje</th><th class="r" data-field="custo_atual">Custo hoje</th><th class="r" data-field="var_pm">Variação do PM</th></tr></thead>
-        <tbody data-draw="ir-p"></tbody>
-      </table></div>
-    </section>
-    <section class="card">
-      <h2>Ainda por vir</h2>
-      <p class="note">Bens e direitos em 31/12 no formato da declaração, rendimentos isentos e de tributação exclusiva por fonte pagadora, e exterior com PTAX. Não sou contador: confira os números antes de declarar.</p>
-    </section>
-  </section>
+</section>
 </div>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-pie"></i></span><div><h2 class="cp-card__title">Alocação por classe</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-cls" data-source="alocacao" data-mode="peso"></div>
 
+</aside>
+</div>
+</section>
+<section class="page" id="patrimonio" hidden>
+<div class="tiles">
+<div class="cp-tile cp-tile--hero" data-draw="pt-hero" data-source="resumo alocacao"><span class="cp-tile__label"><span class="lbl">Patrimônio hoje</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="pt-aporte" data-source="rent_mensal"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-arrow-down-to-line"></i></span><span class="lbl">Aporte acumulado</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--glow" data-draw="pt-rend" data-source="rent_mensal"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-sparkles"></i></span><span class="lbl">Rendimento acumulado</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+</div>
+<div class="split"><div class="col">
+<section class="cp-card" id="p-evol">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-area"></i></span><div><h2 class="cp-card__title">Evolução do patrimônio</h2></div></div><div class="seg" role="group" aria-label="Período"><button type="button" class="t" data-pper="12" aria-pressed="false">12M</button><button type="button" class="t" data-pper="60" aria-pressed="false">5 anos</button><button type="button" class="t" data-pper="ALL" aria-pressed="true">Tudo</button></div></header>
+<div class="bar"><span class="det" data-draw="p-evol-leg" data-source="rent_mensal"></span></div><div class="chart" data-draw="p-evol" data-source="rent_mensal" style="min-height:260px"></div><div class="cp-table-wrap mid"><table class="cp-table" data-source="rent_mensal">
+<thead><tr><th>Mês</th><th class="r">Patrimônio</th><th class="r">Aporte no mês</th><th class="r">Rendimento no mês</th><th class="r">Rentab. no mês</th><th class="r">Aporte acumulado</th><th class="r">Rendimento acumulado</th></tr></thead>
+<tbody data-draw="p-evol-t"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Patrimônio no fim de cada mês (última sexta), dividido em aporte próprio acumulado (compras menos vendas, descontados os proventos reinvestidos) e rendimento acumulado (valorização mais proventos). Passe o dedo ou o mouse sobre um mês para ver o detalhe.</span></p>
+</section>
+<section class="cp-card" id="p-posicoes">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-wallet"></i></span><div><h2 class="cp-card__title">Posições</h2></div></div><span class="cp-search"><i class="cp-icon icon-search"></i><input type="search" id="pos-busca" placeholder="Buscar ativo" aria-label="Buscar ativo"></span></header>
+<div class="grp mb" role="group" aria-label="Classe"><button type="button" class="t" data-cls="" aria-pressed="true">Todas</button><button type="button" class="t" data-cls="Ações" aria-pressed="false">Ações</button><button type="button" class="t" data-cls="FIIs" aria-pressed="false">FIIs</button><button type="button" class="t" data-cls="Tesouro" aria-pressed="false">Tesouro</button><button type="button" class="t" data-cls="Renda fixa" aria-pressed="false">Renda fixa</button><button type="button" class="t" data-cls="Exterior" aria-pressed="false">Exterior</button><button type="button" class="t" data-cls="Cripto" aria-pressed="false">Cripto</button></div><div class="cp-table-wrap tall"><table class="cp-table" data-source="posicoes" data-row-key="ativo" id="pos-table">
+<thead><tr><th class="is-sortable" data-sort="ativo">Ativo</th><th class="is-sortable" data-sort="classe">Classe</th><th class="is-sortable r" data-sort="qtd">Qtd.</th><th class="is-sortable r" data-sort="pm">Preço médio</th><th class="is-sortable r" data-sort="preco">Preço atual</th><th class="is-sortable r" data-sort="saldo">Saldo</th><th class="is-sortable r" data-sort="custo_brl">Custo</th><th class="is-sortable r" data-sort="resultado">Resultado</th><th class="is-sortable r" data-sort="resultado_pct">Resultado %</th><th class="is-sortable" data-sort="peso">Peso</th><th>Preço por</th></tr></thead>
+<tbody data-draw="pos"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Toque no título de uma coluna para ordenar. Exterior: preços em US$, saldo e resultado convertidos pelo dólar de hoje.</span></p>
+</section>
+</div>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-pie"></i></span><div><h2 class="cp-card__title">Resultado por classe</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-cls" data-source="alocacao" data-mode="resultado"></div>
+
+</aside>
+</div>
+</section>
+<section class="page" id="rentabilidade" hidden>
+<div class="tiles">
+<div class="cp-tile cp-tile--hero has-decor" data-draw="rt-hero" data-source="rent_mensal"><span class="cp-tile__decor"><i></i><i></i><i></i></span><span class="cp-tile__label"><span class="lbl">Carteira no período</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="rt-ibov" data-source="rent_mensal"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-chart-line"></i></span><span class="lbl">Ibovespa</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+<div class="cp-tile cp-tile--glow" data-draw="rt-ipca6" data-source="rent_mensal"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-target"></i></span><span class="lbl">IPCA + 6%</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+</div>
+<div class="split"><div class="col">
+<section class="cp-card" id="r-hist">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-trending-up"></i></span><div><h2 class="cp-card__title">Carteira contra índices</h2></div></div><div class="seg" role="group" aria-label="Período"><button type="button" class="t" data-rper="3" aria-pressed="false">3M</button><button type="button" class="t" data-rper="YTD" aria-pressed="false">No ano</button><button type="button" class="t" data-rper="12" aria-pressed="true">12M</button><button type="button" class="t" data-rper="60" aria-pressed="false">5 anos</button><button type="button" class="t" data-rper="ALL" aria-pressed="false">Tudo</button></div></header>
+<div class="grp mb" role="group" aria-label="Índices"><button type="button" class="t" data-ser="carteira" aria-pressed="true" disabled><i class="sw" data-sw="0"></i>Carteira</button><button type="button" class="t" data-ser="ibov" aria-pressed="true"><i class="sw" data-sw="1"></i>Ibovespa</button><button type="button" class="t" data-ser="ipca6" aria-pressed="true"><i class="sw" data-sw="2"></i>IPCA + 6%</button><button type="button" class="t" data-ser="ipca" aria-pressed="false"><i class="sw" data-sw="6"></i>IPCA</button><button type="button" class="t" data-ser="selic" aria-pressed="false"><i class="sw" data-sw="3"></i>Selic (≈ CDI)</button><button type="button" class="t" data-ser="spx" aria-pressed="false"><i class="sw" data-sw="4"></i>S&amp;P 500</button><button type="button" class="t" data-ser="usd" aria-pressed="false"><i class="sw" data-sw="5"></i>Dólar</button><button type="button" class="t" data-ser="m2" aria-pressed="false"><i class="sw" data-sw="m"></i>M2</button></div><div class="bar"><div class="seg" role="group" aria-label="Moeda"><button type="button" class="t" data-moeda="BRL" aria-pressed="true">R$</button><button type="button" class="t" data-moeda="USD" aria-pressed="false">US$</button><button type="button" class="t" data-moeda="REAL" aria-pressed="false">Deflacionado</button></div><div class="grp"><i class="sw" data-sw="7"></i><span class="cp-search"><i class="cp-icon icon-search"></i><input type="search" id="r-ativo" placeholder="Comparar com um ativo" aria-label="Comparar com um ativo" list="r-ativos"></span><datalist id="r-ativos" data-draw="r-ativos" data-source="precos_semanais_1 precos_semanais_2"></datalist></div></div><p class="det mb" data-draw="r-ativo-msg" data-source="precos_semanais_1 precos_semanais_2">—</p><div class="chart" data-draw="r-linha" data-source="rent_mensal precos_semanais_1 precos_semanais_2" style="min-height:300px"></div><div class="bar" style="margin:10px 0 0"><span class="det" data-draw="r-sel" data-source="rent_mensal">—</span><button type="button" class="t" id="r-limpa" aria-pressed="true" hidden>Limpar seleção ×</button></div><div class="cmp" data-draw="r-cmp" data-source="rent_mensal"></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Rentabilidade acumulada semana a semana pelo método de cotas: aportes e vendas não contam como ganho, e os proventos recebidos contam. Clique e arraste no gráfico para ver a rentabilidade entre duas datas. Em US$, cada série é convertida pelo dólar de cada semana, e o dólar sai da comparação. M2 é o saldo dos meios de pagamento amplos (Banco Central, série 27810), interpolado entre os fins de mês e mantido no último dado publicado. Deflacionado desconta o IPCA de cada série (rentabilidade real), e o IPCA sai da comparação. O ativo comparado mostra só a variação de preço (Google Finance, ajustado por desdobramentos), sem proventos. Tesouro entra pela curva implícita entre o valor aplicado e o saldo da corretora em 08/11/2026; RDCs do Sicoob pela curva até o valor atual do recibo; exterior e cripto pelos dados do Status Invest. Ações e FIIs usam o preço oficial da B3 (arquivos COTAHIST de 2019 a 2022 e 2024); nos demais anos, o Google Finance, com o ajuste de desdobramentos desfeito; sem nenhum dos dois, o preço da última operação.</span></p>
+</section>
+<section class="cp-card" id="r-ativos">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-layers"></i></span><div><h2 class="cp-card__title">Retorno por ativo</h2></div></div></header>
+<div class="cp-table-wrap tall"><table class="cp-table" data-source="retorno" data-row-key="ativo" id="ret-table">
+<thead><tr><th class="is-sortable" data-rsort="ativo">Ativo</th><th class="is-sortable" data-rsort="classe">Classe</th><th class="is-sortable r" data-rsort="custo_brl">Custo</th><th class="is-sortable r" data-rsort="resultado">Valorização</th><th class="is-sortable r" data-rsort="proventos">Proventos</th><th class="is-sortable r" data-rsort="retorno_total">Retorno total</th><th class="is-sortable r" data-rsort="retorno_total_pct">Retorno total %</th></tr></thead>
+<tbody data-draw="ret"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Valorização sobre o custo e proventos recebidos pelo ativo. Retorno total = (resultado + proventos) ÷ custo.</span></p>
+</section>
+<section class="cp-card" id="r-mes">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-calendar"></i></span><div><h2 class="cp-card__title">Rentabilidade mês a mês</h2></div></div><span class="det">Carteira, em %</span></header>
+<div class="cp-table-wrap"><table class="heat" data-draw="r-heat" data-source="rent_mensal"></table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Com o ano fechado e o Ibovespa do mesmo ano.</span></p>
+</section>
+</div>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-scale"></i></span><div><h2 class="cp-card__title">Índices no período</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-ind" data-source="rent_mensal"></div>
+
+</aside>
+</div>
+</section>
+<section class="page" id="proventos" hidden>
+<div class="tiles">
+<div class="cp-tile cp-tile--hero has-decor" data-draw="pv-hero" data-source="proventos_b3"><span class="cp-tile__decor"><i></i><i></i><i></i></span><span class="cp-tile__label"><span class="lbl">Recebido no período</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="pv-rec-tile" data-source="provisionados"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-clock"></i></span><span class="lbl">A receber</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+<div class="cp-tile cp-tile--glow" data-draw="pv-med-tile" data-source="proventos_b3"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-coins"></i></span><span class="lbl">Média mensal</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+</div>
+<div class="split"><div class="col">
+<section class="cp-card" id="pv-mensal">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-chart-column"></i></span><div><h2 class="cp-card__title">Proventos por mês</h2></div></div></header>
+<div class="bar"><div class="grp"><div class="seg" role="group" aria-label="Período"><button type="button" class="t" data-per="12M" aria-pressed="true">12 meses</button><button type="button" class="t" data-per="YTD" aria-pressed="false">No ano</button><button type="button" class="t" data-per="ANO" aria-pressed="false">Ano</button><button type="button" class="t" data-per="ALL" aria-pressed="false">Tudo</button></div><span class="cp-select"><select data-draw="anos" data-source="proventos_b3" aria-label="Ano"></select><i class="cp-icon icon-chevron-down"></i></span></div><span class="det" data-draw="per-label" data-source="proventos_b3">—</span></div><div class="chart" data-draw="pv-bars" data-source="proventos_b3 lancamentos"></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Cada barra soma ações (base) e FIIs (topo). Passe o dedo ou o mouse para ver quem pagou; toque numa barra para filtrar o histórico por aquele mês.</span></p>
+</section>
+<section class="cp-card" id="pv-ativos">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-layers"></i></span><div><h2 class="cp-card__title">Por ativo</h2></div></div></header>
+<div class="cp-table-wrap tall"><table class="cp-table" data-source="prov_ativo" data-row-key="ativo">
+<thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd.</th><th class="r">DY</th><th class="r">YoC</th><th class="r">Último provento</th><th>Data</th><th class="r">Total no período</th><th class="r">Total acumulado</th><th class="r">A receber</th></tr></thead>
+<tbody data-draw="pv-ativo"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>DY: proventos por cota nos últimos 12 meses ÷ cotação atual. YoC: os mesmos proventos ÷ preço médio. Total no período segue o seletor acima. Ativos já vendidos saem desta lista, mas seus pagamentos continuam no histórico.</span></p>
+</section>
+<section class="cp-card" id="pv-hist">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-history"></i></span><div><h2 class="cp-card__title">Histórico de proventos</h2></div></div><span class="cp-search"><i class="cp-icon icon-search"></i><input type="search" id="pv-busca" placeholder="Buscar ativo" aria-label="Buscar ativo"></span></header>
+<div class="grp mb" role="group" aria-label="Tipo"><button type="button" class="t" data-tipo="" aria-pressed="true">Todos</button><button type="button" class="t" data-tipo="Dividendo" aria-pressed="false">Dividendos</button><button type="button" class="t" data-tipo="JCP" aria-pressed="false">JCP</button><button type="button" class="t" data-tipo="Rendimento" aria-pressed="false">Rendimentos</button><button type="button" class="t" id="pv-mes-limpa" aria-pressed="true" hidden><span data-draw="mes-label" data-source="proventos_b3">—</span> ×</button></div><div class="cp-table-wrap tall" data-source="proventos_b3"><table class="cp-table">
+<thead><tr><th>Pagamento</th><th>Ativo</th><th>Tipo</th><th class="r">Qtd.</th><th class="r">Valor por cota</th><th class="r">Total</th></tr></thead>
+<tbody data-draw="pv-hist"></tbody>
+</table></div><p class="det" style="margin-top:10px" data-draw="pv-hist-n" data-source="proventos_b3">—</p>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Cada pagamento como registrado pela B3 (antes de 11/2019, pelo extrato da Clear), com a quantidade que você tinha e o valor por cota. No JCP, o total é o líquido creditado e o valor por cota é o bruto.</span></p>
+</section>
+<section class="cp-card" id="pv-calor">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-calendar"></i></span><div><h2 class="cp-card__title">Mês a mês</h2></div></div></header>
+<div class="cp-table-wrap"><table class="heat" data-draw="pv-heat" data-source="proventos_b3"></table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Total recebido em cada mês, com total e média de cada ano.</span></p>
+</section>
+</div>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-clock"></i></span><div><h2 class="cp-card__title">A receber</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-rec" data-source="provisionados"></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Provisionado na corretora em 08/11/2026, bruto.</span></p>
+</aside>
+</div>
+</section>
+<section class="page" id="transacoes" hidden>
+<div class="tiles">
+<div class="cp-tile cp-tile--hero has-decor" data-draw="tx-hero" data-source="lancamentos"><span class="cp-tile__decor"><i></i><i></i><i></i></span><span class="cp-tile__label"><span class="lbl">Lançamentos</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="tx-comp" data-source="lancamentos"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-arrow-down-left"></i></span><span class="lbl">Comprado no ano</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+<div class="cp-tile cp-tile--glow" data-draw="tx-vend" data-source="lancamentos"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-arrow-up-right"></i></span><span class="lbl">Vendido no ano</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span></div>
+</div>
+<div class="split">
+<section class="cp-card" id="t-lista">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-arrow-left-right"></i></span><div><h2 class="cp-card__title">Livro de lançamentos</h2></div></div><span class="cp-search"><i class="cp-icon icon-search"></i><input type="search" id="t-busca" placeholder="Buscar ativo" aria-label="Buscar ativo"></span></header>
+<div class="grp mb"><span class="cp-select"><select id="t-cat" aria-label="Classe"><option value="">Todas as classes</option><option>Ações</option><option>FIIs</option><option>BDR</option><option>Tesouro</option><option>Renda fixa</option><option>Stocks</option><option>REITS</option><option>ETF Exterior</option><option>Criptomoedas</option><option>Direitos</option></select><i class="cp-icon icon-chevron-down"></i></span><span class="cp-select"><select id="t-ord" aria-label="Operação"><option value="">Todas as operações</option><option>Compra</option><option>Venda</option><option>Bonificação</option><option>Desdobro</option><option>Incorporação</option><option>Conversão (E)</option><option>Conversão (S)</option><option>Restituição de capital</option></select><i class="cp-icon icon-chevron-down"></i></span><span class="cp-select"><select data-draw="t-anos" data-source="lancamentos" aria-label="Ano"></select><i class="cp-icon icon-chevron-down"></i></span></div><div class="cp-table-wrap tall"><table class="cp-table" data-source="lancamentos" data-row-key="seq">
+<thead><tr><th>Nº</th><th>Data</th><th>Classe</th><th>Ativo</th><th>Operação</th><th>Corretora</th><th class="r">Qtd.</th><th class="r">Preço</th><th class="r">Total</th><th>Fonte</th></tr></thead>
+<tbody data-draw="t-rows"></tbody>
+</table></div><p class="det" style="margin-top:10px" data-draw="t-n" data-source="lancamentos">—</p>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Todas as compras, vendas e eventos, como no livro de lançamentos. A coluna Fonte diz de onde veio cada linha.</span></p>
+</section>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-clock"></i></span><div><h2 class="cp-card__title">Últimos lançamentos</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-ult" data-source="lancamentos"></div>
+
+</aside>
+</div>
+</section>
+<section class="page" id="ir" hidden>
+<div class="tiles">
+<div class="cp-tile cp-tile--hero has-decor" data-draw="ir-hero" data-source="ir_vendas"><span class="cp-tile__decor"><i></i><i></i><i></i></span><span class="cp-tile__label"><span class="lbl">Vendas de ações no mês</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--default" data-draw="ir-trib" data-source="ir_vendas"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-receipt"></i></span><span class="lbl">Meses tributáveis</span></span><span class="cp-tile__value">—</span><span class="cp-tile__detail"></span><div class="cp-tile__extra"></div></div>
+<div class="cp-tile cp-tile--glow"><span class="cp-tile__label"><span class="cp-tile__ico"><i class="cp-icon icon-shield-check"></i></span><span class="lbl">Limite de isenção</span></span><span class="cp-tile__value"><span class="cp-tile__unit">R$</span><span>20.000</span></span><span class="cp-tile__detail">Vendas de ações acima disso no mês têm o ganho tributado</span></div>
+</div>
+<div class="split"><div class="col">
+<section class="cp-card" id="ir-vendas">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-landmark"></i></span><div><h2 class="cp-card__title">Vendas por mês</h2></div></div><span class="cp-select"><select data-draw="ir-anos" data-source="ir_vendas" aria-label="Ano"></select><i class="cp-icon icon-chevron-down"></i></span></header>
+<div class="cp-table-wrap tall"><table class="cp-table" data-source="ir_vendas" data-row-key="mes">
+<thead><tr><th>Mês</th><th class="r">Vendas de ações</th><th class="r">Folga até R$ 20 mil</th><th class="r">Ganho em ações</th><th>Situação</th><th class="r">Vendas de FIIs</th><th class="r">Ganho em FIIs</th><th class="r">Outras vendas</th><th class="r">Ganho em outras</th><th class="r">Vendas day trade</th><th class="r">Ganho day trade</th></tr></thead>
+<tbody data-draw="ir-v" data-source="ir_vendas lancamentos"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Vendas de ações no mercado à vista até R$ 20.000 no mês têm ganho isento. FIIs, BDRs e direitos não entram no limite: o ganho é tributado em qualquer valor. Ganho pelo preço médio dos lançamentos. Day trade (compra e venda do mesmo ativo no mesmo dia e corretora) fica fora do preço médio e do limite de isenção, em colunas próprias. Corretagem e taxas entram onde há nota de corretagem (2019). Toque num mês para ver as movimentações dele.</span></p>
+</section>
+<section class="cp-card" id="ir-pm">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-scale"></i></span><div><h2 class="cp-card__title">Preço médio: 31/12/2025 e hoje</h2></div></div></header>
+<div class="cp-table-wrap tall"><table class="cp-table" data-source="ir_pm" data-row-key="ativo">
+<thead><tr><th>Ativo</th><th>Classe</th><th class="r">Qtd. 31/12/2025</th><th class="r">PM 31/12/2025</th><th class="r">Custo 31/12/2025</th><th class="r">Qtd. hoje</th><th class="r">PM hoje</th><th class="r">Custo hoje</th><th class="r">Variação do PM</th></tr></thead>
+<tbody data-draw="ir-p"></tbody>
+</table></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Custo de aquisição pelos lançamentos, na data da última declaração e agora. Exterior e cripto ficam para depois, porque usam o dólar PTAX de cada compra.</span></p>
+</section>
+<section class="cp-card">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-hourglass"></i></span><div><h2 class="cp-card__title">Ainda por vir</h2></div></div></header>
+<p class="det">Bens e direitos em 31/12 no formato da declaração, rendimentos isentos e de tributação exclusiva por fonte pagadora, e exterior com PTAX.</p>
+
+</section>
+</div>
+<aside class="cp-card cp-card--tint">
+<header class="cp-card__head"><div class="cp-card__titles"><span class="cp-card__icon"><i class="cp-icon icon-calendar-check"></i></span><div><h2 class="cp-card__title">Situação por mês</h2></div></div><span class="det cnt"></span></header>
+<div class="stack" data-draw="sp-sit" data-source="ir_vendas"></div>
+<p class="cp-card__foot"><i class="cp-icon icon-info"></i><span>Não sou contador: confira os números antes de declarar.</span></p>
+</aside>
+</div>
+</section>
+</div>
 <script>
 window.CP = {ativo: '', sel: null, rper: '12', moeda: 'BRL', on: {carteira: true, ibov: true, ipca6: true, ipca: false, selic: false, spx: false, usd: false, m2: false}, rs: 'retorno_total', rd: -1, tano: '', tcat: '', tord: '', tq: '', iano: '', tab: 'geral', cls: '', q: '', sort: 'saldo', dir: -1, per: '12M', ano: null, tipo: '', pq: '', mes: null};
 window.CPF = {
@@ -719,12 +650,17 @@ dash.calc('rent_mensal', {
 window.CPshow = (tab) => {
   CP.tab = tab;
   document.querySelectorAll('.cp section.page').forEach((s) => { s.hidden = s.id !== tab; });
-  document.querySelectorAll('.cp [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'));
   dash.setLink(tab);
+  try { localStorage.setItem('carteira.aba', tab); } catch (e) { /* ignora */ }
+  window.dispatchEvent(new CustomEvent('cp-aba', {detail: tab}));
 };
-document.querySelectorAll('.cp [data-tab]').forEach((b) => b.addEventListener('click', () => CPshow(b.dataset.tab)));
-const h0 = location.hash.slice(1);
-if (['geral', 'patrimonio', 'rentabilidade', 'proventos', 'transacoes', 'ir'].includes(h0)) CPshow(h0);
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { CPshow(b.dataset.tab); window.scrollTo(0, 0); }));
+document.querySelectorAll('.cp [data-go]').forEach((b) => b.addEventListener('click', () => { CPshow(b.dataset.go); window.scrollTo(0, 0); }));
+const ABAS = ['geral', 'patrimonio', 'rentabilidade', 'proventos', 'transacoes', 'ir'];
+let h0 = location.hash.slice(1);
+if (!ABAS.includes(h0)) { try { h0 = localStorage.getItem('carteira.aba'); } catch (e) { h0 = ''; } }
+CPshow(ABAS.includes(h0) ? h0 : 'geral');
 
 // ---------- controles ----------
 const press = (sel, el) => document.querySelectorAll(sel).forEach((x) => x.setAttribute('aria-pressed', String(x === el)));
@@ -744,7 +680,7 @@ document.querySelectorAll('#ret-table th[data-rsort]').forEach((th) => th.addEve
   document.querySelectorAll('#ret-table th[data-rsort]').forEach((x) => x.setAttribute('aria-sort', x === th ? (CP.rd > 0 ? 'ascending' : 'descending') : 'none'));
   dash.draw('ret');
 }));
-const PVDRAW = ['per-label', 'pv-total', 'pv-media', 'pv-tipos', 'pv-bars', 'pv-ativo', 'pv-hist', 'pv-hist-n'];
+const PVDRAW = ['per-label', 'pv-total', 'pv-media', 'pv-tipos', 'pv-bars', 'pv-ativo', 'pv-hist', 'pv-hist-n', 'pv-hero', 'pv-med-tile'];
 document.querySelectorAll('.cp [data-per]').forEach((b) => b.addEventListener('click', () => { CP.per = b.dataset.per; press('.cp [data-per]', b); PVDRAW.forEach((n) => dash.draw(n)); }));
 document.querySelectorAll('.cp [data-tipo]').forEach((b) => b.addEventListener('click', () => { CP.tipo = b.dataset.tipo; press('.cp [data-tipo]', b); dash.draw('pv-hist'); dash.draw('pv-hist-n'); }));
 document.querySelectorAll('#pv-busca').forEach((i) => i.addEventListener('input', () => { CP.pq = i.value.trim().toUpperCase(); dash.draw('pv-hist'); dash.draw('pv-hist-n'); }));
@@ -831,7 +767,7 @@ dash.draw('top10', (el) => {
   const mx = rows.length ? rows[0].peso : 1;
   rows.forEach((r) => {
     const tr = el.insertRow(); tr.dataset.key = r.ativo;
-    const a = tr.insertCell(); a.textContent = r.ativo;
+    CPasset(tr.insertCell(), r.ativo, r.classe);
     const b = tr.insertCell(); b.className = 'r'; b.textContent = CPF.brl(r.saldo);
     const c = tr.insertCell(); c.className = 'r ' + CPF.cls(r.resultado_pct); c.textContent = CPF.pct(r.resultado_pct, 1);
     const w = tr.insertCell(); const bar = document.createElement('i'); bar.className = 'wbar'; bar.style.width = Math.round(60 * r.peso / mx) + 'px'; w.append(bar, CPF.pct(r.peso, 1, false));
@@ -848,7 +784,7 @@ dash.draw('pos', (el) => {
     const tr = el.insertRow(); tr.dataset.key = r.ativo;
     const cell = (t, c) => { const td = tr.insertCell(); if (c) td.className = c; td.textContent = t; return td; };
     const m = r.moeda === 'USD' ? CPF.usd : CPF.brl;
-    cell(r.ativo); const k = tr.insertCell(); const s = document.createElement('span'); s.className = 'pill'; s.textContent = r.classe; k.append(s);
+    CPasset(tr.insertCell(), r.ativo, r.classe); const k = tr.insertCell(); const s = document.createElement('span'); s.className = 'pill'; s.textContent = r.classe; k.append(s);
     cell(CPF.qtd(r.qtd), 'r'); cell(m(r.pm), 'r'); cell(m(r.preco), 'r'); cell(CPF.brl(r.saldo), 'r'); cell(CPF.brl(r.custo_brl), 'r');
     cell(CPF.brl(r.resultado), 'r ' + (r.resultado == null ? '' : CPF.cls(r.resultado))); cell(CPF.pct(r.resultado_pct), 'r ' + (r.resultado_pct == null ? '' : CPF.cls(r.resultado_pct)));
     const w = tr.insertCell(); const bar = document.createElement('i'); bar.className = 'wbar'; bar.style.width = Math.round(60 * (r.peso || 0) / mx) + 'px'; w.append(bar, CPF.pct(r.peso, 1, false));
@@ -864,7 +800,7 @@ dash.draw('ret', (el) => {
   d.data.slice().sort((a, b) => { const x = a[CP.rs], y = b[CP.rs]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * CP.rd; }).forEach((r) => {
     const tr = el.insertRow(); tr.dataset.key = r.ativo;
     const cell = (t, c) => { const td = tr.insertCell(); if (c) td.className = c; td.textContent = t; };
-    cell(r.ativo); cell(r.classe); cell(CPF.brl(r.custo_brl), 'r'); cell(CPF.brl(r.resultado), 'r ' + CPF.cls(r.resultado)); cell(CPF.brl(r.proventos), 'r');
+    CPasset(tr.insertCell(), r.ativo, r.classe); cell(r.classe); cell(CPF.brl(r.custo_brl), 'r'); cell(CPF.brl(r.resultado), 'r ' + CPF.cls(r.resultado)); cell(CPF.brl(r.proventos), 'r');
     cell(CPF.brl(r.retorno_total), 'r ' + CPF.cls(r.retorno_total)); cell(CPF.pct(r.retorno_total_pct, 1), 'r ' + CPF.cls(r.retorno_total_pct));
   });
 });
@@ -905,7 +841,7 @@ window.CPbars = (el, P, clickable) => {
   const g = svg.selectAll('g.m').data(M).join('g').attr('class', 'm').attr('transform', (r) => `translate(${x(r.m) + (x.bandwidth() - bw) / 2},0)`).style('cursor', clickable ? 'pointer' : null);
   g.append('rect').attr('y', mg.t).attr('width', bw).attr('height', H - mg.b - mg.t).attr('fill', 'transparent');
   g.append('rect').attr('y', (r) => y(r.a)).attr('width', bw).attr('height', (r) => y(0) - y(r.a)).attr('fill', dash.colors[0]);
-  g.append('rect').attr('y', (r) => y(r.a + r.f)).attr('width', bw).attr('height', (r) => y(r.a) - y(r.a + r.f)).attr('fill', dash.colors[1]).attr('rx', 2);
+  g.append('rect').attr('y', (r) => y(r.a + r.f)).attr('width', bw).attr('height', (r) => y(r.a) - y(r.a + r.f)).attr('fill', 'var(--blue-300)').attr('rx', 2);
   const step = Math.ceil(M.length / Math.max(1, Math.floor(W / 46)));
   M.forEach((r, i) => { if (i % step === 0 || i === M.length - 1) svg.append('text').attr('x', x(r.m) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(CPF.MES[+r.m.slice(5) - 1] + (M.length > 12 ? '/' + r.m.slice(2, 4) : '')); });
   const tip = CPtip(el);
@@ -957,7 +893,7 @@ dash.draw('pv-ativo', (el) => {
   d.data.slice().sort((a, b) => (per[b.ativo] || 0) - (per[a.ativo] || 0)).forEach((r) => {
     const tr = el.insertRow(); tr.dataset.key = r.ativo;
     const cell = (t, c) => { const td = tr.insertCell(); if (c) td.className = c; td.textContent = t; };
-    cell(r.ativo); cell(r.classe); cell(CPF.qtd(r.qtd), 'r'); cell(CPF.pct(r.dy, 2, false), 'r'); cell(CPF.pct(r.yoc, 2, false), 'r');
+    CPasset(tr.insertCell(), r.ativo, r.classe); cell(r.classe); cell(CPF.qtd(r.qtd), 'r'); cell(CPF.pct(r.dy, 2, false), 'r'); cell(CPF.pct(r.yoc, 2, false), 'r');
     cell(r.ultimo_valor == null ? '—' : CPF.brl(r.ultimo_valor), 'r'); cell(CPF.dt(r.ultima_data)); cell(CPF.brl(per[r.ativo] || 0), 'r'); cell(CPF.brl(r.total_acumulado), 'r'); cell(r.a_receber ? CPF.brl(r.a_receber) : '—', 'r');
   });
 });
@@ -1007,7 +943,7 @@ document.querySelectorAll('[data-pper]').forEach((b) => b.addEventListener('clic
 const CPmes = (m) => m.slice(5, 7) + '/' + m.slice(0, 4);
 dash.draw('p-evol-leg', (el) => {
   el.replaceChildren();
-  [[dash.colors[0], 'Aporte acumulado'], [dash.colors[1], 'Rendimento acumulado'], ['var(--color-bad)', 'Rendimento negativo']].forEach(([c, t]) => {
+  [[dash.colors[0], 'Aporte acumulado'], ['var(--blue-300)', 'Rendimento acumulado'], ['var(--color-bad)', 'Rendimento negativo']].forEach(([c, t]) => {
     const s = document.createElement('span'); s.style.marginRight = '12px'; const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; s.append(i, t); el.append(s);
   });
 });
@@ -1028,7 +964,7 @@ dash.draw('p-evol', (el) => {
   const g = svg.selectAll('g.m').data(M).join('g').attr('class', 'm').attr('transform', (r) => `translate(${x(r.m)},0)`);
   g.append('rect').attr('y', mg.t).attr('width', bw).attr('height', H - mg.b - mg.t).attr('fill', 'transparent');
   g.append('rect').attr('y', (r) => y(Math.max(0, r.acA))).attr('width', bw).attr('height', (r) => Math.abs(y(0) - y(r.acA))).attr('fill', dash.colors[0]);
-  g.append('rect').attr('y', (r) => y(Math.max(r.acA, r.v))).attr('width', bw).attr('height', (r) => Math.abs(y(r.acA) - y(r.v))).attr('fill', (r) => (r.acR >= 0 ? dash.colors[1] : 'var(--color-bad)'));
+  g.append('rect').attr('y', (r) => y(Math.max(r.acA, r.v))).attr('width', bw).attr('height', (r) => Math.abs(y(r.acA) - y(r.v))).attr('fill', (r) => (r.acR >= 0 ? 'var(--blue-300)' : 'var(--color-bad)'));
   const step = Math.ceil(M.length / Math.max(1, Math.floor((W - mg.l) / 52)));
   M.forEach((r, i) => { if (i % step === 0 || i === M.length - 1) svg.append('text').attr('x', x(r.m) + bw / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(CPmes(r.m).replace('/20', '/')); });
   const tip = CPtip(el);
@@ -1068,7 +1004,7 @@ dash.draw('t-anos', (sel) => {
   const anos = d.status === 'ok' ? [...new Set(d.data.map((l) => l.data.slice(0, 4)))].sort().reverse() : [];
   sel.replaceChildren(new Option('Todos os anos', ''), ...anos.map((y) => new Option(y, y)));
   sel.value = CP.tano;
-  sel.onchange = () => { CP.tano = sel.value; dash.draw('t-rows'); dash.draw('t-n'); };
+  sel.onchange = () => { CP.tano = sel.value; ['t-rows', 't-n', 'tx-comp', 'tx-vend'].forEach((n) => dash.draw(n)); };
 });
 dash.draw('t-rows', (el) => {
   el.replaceChildren();
@@ -1097,7 +1033,7 @@ dash.draw('ir-anos', (sel) => {
   if (!CP.iano && anos.length) CP.iano = anos[0];
   sel.replaceChildren(new Option('Todos os anos', '*'), ...anos.map((y) => new Option(y, y)));
   sel.value = CP.iano || '*';
-  sel.onchange = () => { CP.iano = sel.value; dash.draw('ir-v'); };
+  sel.onchange = () => { CP.iano = sel.value; ['ir-v', 'ir-trib', 'sp-sit'].forEach((n) => dash.draw(n)); };
 });
 dash.draw('ir-v', (el) => {
   el.replaceChildren();
@@ -1136,7 +1072,7 @@ dash.draw('ir-p', (el) => {
   d.data.forEach((r) => {
     const tr = el.insertRow(); tr.dataset.key = r.ativo;
     const cell = (t, c) => { const td = tr.insertCell(); if (c) td.className = c; td.textContent = t; };
-    cell(r.ativo); cell(r.classe); cell(r.qtd_2025 ? CPF.qtd(r.qtd_2025) : '—', 'r'); cell(r.pm_2025 == null ? '—' : CPF.brl(r.pm_2025), 'r'); cell(r.qtd_2025 ? CPF.brl(r.custo_2025) : '—', 'r');
+    CPasset(tr.insertCell(), r.ativo, r.classe); cell(r.classe); cell(r.qtd_2025 ? CPF.qtd(r.qtd_2025) : '—', 'r'); cell(r.pm_2025 == null ? '—' : CPF.brl(r.pm_2025), 'r'); cell(r.qtd_2025 ? CPF.brl(r.custo_2025) : '—', 'r');
     cell(r.qtd_atual ? CPF.qtd(r.qtd_atual) : '—', 'r'); cell(r.pm_atual == null ? '—' : CPF.brl(r.pm_atual), 'r'); cell(r.qtd_atual ? CPF.brl(r.custo_atual) : '—', 'r');
     cell(r.var_pm == null ? '—' : CPF.pct(r.var_pm, 1), 'r ' + (r.var_pm == null ? '' : CPF.cls(r.var_pm)));
   });
@@ -1146,7 +1082,7 @@ dash.draw('ir-p', (el) => {
 document.querySelectorAll('.cp [data-sw]').forEach((el) => { el.style.background = el.dataset.sw === 'm' ? 'var(--color-fg-muted)' : dash.colors[+el.dataset.sw]; });
 window.CPSER = [['carteira', 'Carteira', 0], ['ibov', 'Ibovespa', 1], ['ipca6', 'IPCA + 6%', 2], ['ipca', 'IPCA', 6], ['selic', 'Selic (≈ CDI)', 3], ['spx', 'S&P 500', 4], ['usd', 'Dólar', 5], ['m2', 'M2', 'm']];
 window.CPcor = (i) => (i === 'm' ? 'var(--color-fg-muted)' : dash.colors[i]);
-const RDRAW = () => { dash.draw('r-linha'); dash.draw('r-cmp'); dash.draw('r-sel'); };
+const RDRAW = () => { ['r-linha', 'r-cmp', 'r-sel', 'rt-hero', 'rt-ibov', 'rt-ipca6', 'sp-ind'].forEach((n) => dash.draw(n)); };
 document.querySelectorAll('.cp [data-ser]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.ser; if (k === 'carteira') return; CP.on[k] = !CP.on[k]; b.setAttribute('aria-pressed', String(CP.on[k])); RDRAW(); }));
 document.querySelectorAll('.cp [data-rper]').forEach((b) => b.addEventListener('click', () => { CP.rper = b.dataset.rper; CP.sel = null; press('.cp [data-rper]', b); document.querySelectorAll('#r-limpa').forEach((x) => { x.hidden = true; }); RDRAW(); }));
 document.querySelectorAll('.cp [data-moeda]').forEach((b) => b.addEventListener('click', () => {
@@ -1311,4 +1247,205 @@ dash.draw('r-heat', (el) => {
     const i = tr.insertCell(); i.className = 'r'; i.style.color = 'var(--color-fg-muted)'; i.textContent = CPF.pct(k(e, 'ibov') / k(s, 'ibov') - 1, 1);
   });
 });
+</script>
+
+<script>
+// ---------- blocos do design system: cartões de destaque e painéis laterais ----------
+(() => {
+  const ICO = {'Ações': 'chart-candlestick', 'FIIs': 'building-2', 'Tesouro': 'landmark', 'Renda fixa': 'piggy-bank', 'Exterior': 'globe', 'Cripto': 'bitcoin'};
+  const CL = {'BDR': 'Ações', 'Stocks': 'Exterior', 'REITS': 'Exterior', 'ETF Exterior': 'Exterior', 'Criptomoedas': 'Cripto'};
+  const USDCAT = ['Stocks', 'REITS', 'ETF Exterior'];
+  const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; kids.forEach((k) => { if (k != null) e.append(k); }); return e; };
+  const ic = (n) => h('i', 'cp-icon icon-' + n);
+  const int = (v) => (v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('pt-BR'));
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const compact = (v) => 'R$ ' + (v / 1000).toLocaleString('pt-BR', {maximumFractionDigits: 0}) + ' mil';
+  const num = (v) => (v == null || isNaN(v) ? '—' : (v >= 0 ? '+' : '') + CPF.num(v * 100));
+  const pp = (v) => (v >= 0 ? '+' : '') + CPF.num(v * 100, 1) + ' p.p.';
+  const mesl = (m) => CPF.MES[+m.slice(5, 7) - 1] + '/' + m.slice(0, 4);
+  const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+
+  window.CPasset = (td, ativo, classe) => {
+    td.replaceChildren(h('span', 'asset', h('span', 'asset__i', ic(ICO[CL[classe] || classe] || 'circle-dollar-sign')), ativo));
+  };
+  const pill = (t, tone) => h('span', 'cp-pill' + (tone ? ' cp-pill--' + tone : ''), h('i', 'cp-pill__dot'), t);
+  const delta = (v) => h('span', 'cp-delta cp-delta--' + (v >= 0 ? 'up' : 'down'), CPF.pct(v, 1));
+  const tick = (f, label) => {
+    const t = h('div', 'cp-ticks'), n = Math.round(56 * Math.max(0, Math.min(1, f || 0)));
+    for (let i = 0; i < 56; i++) t.append(h('i', i < n ? 'is-on' : ''));
+    return h('div', 'cp-tickbar', t, h('span', 'cp-tickbar__label', label));
+  };
+  const segs = (items) => {
+    const w = h('div', 'cp-segs');
+    items.forEach((it, i) => {
+      const b = h('span', 'cp-segs__b'); b.style.opacity = it.off ? 0.18 : Math.max(0.35, 1 - i * 0.25);
+      const x = h('div', 'cp-segs__it', it.label ? h('span', 'cp-segs__l', it.label) : null, it.text != null ? h('span', '', String(it.text)) : null, b);
+      x.style.flex = String(Math.max(it.value || 0, 1e-6)); w.append(x);
+    });
+    return w;
+  };
+  // Preenche um StatTile: u = unidade antes, v = valor, s = unidade depois, d = detalhe, x = barra extra, l = rótulo.
+  const tile = (el, o) => {
+    const v = el.querySelector('.cp-tile__value'); v.replaceChildren();
+    if (o.u) v.append(h('span', 'cp-tile__unit', o.u));
+    v.append(h('span', o.u ? 'priv' : '', o.v));
+    if (o.s) v.append(h('span', 'cp-tile__unit', o.s));
+    const d = el.querySelector('.cp-tile__detail'); if (d) d.textContent = o.d || '';
+    const x = el.querySelector('.cp-tile__extra'); if (x) x.replaceChildren(...(o.x ? [o.x] : []));
+    if (o.l) el.querySelector('.lbl').textContent = o.l;
+  };
+  const vazio = (el) => tile(el, {v: '—'});
+  const item = (o, i) => h('div', 'cp-item' + (i === 0 ? ' cp-item--featured' : ''),
+    h('span', 'cp-item__top', h('span', 'cp-item__icon', ic(o.icon || 'circle-dollar-sign')),
+      h('span', 'cp-item__titles', h('span', 'cp-item__title', o.title), o.sub != null ? h('span', 'cp-item__sub', o.sub) : null),
+      o.meta != null ? h('span', 'cp-item__meta', o.meta) : null),
+    h('span', 'cp-item__bottom', h('span', 'cp-item__value', o.u ? h('small', '', o.u) : null, h('span', o.u ? 'priv' : '', o.v), o.s ? h('small', '', o.s) : null), o.pill || null));
+  const lista = (el, itens, cnt) => {
+    el.replaceChildren(...itens.map(item));
+    const c = el.closest('.cp-card').querySelector('.cnt'); if (c) c.textContent = cnt;
+  };
+
+  // ----- Visão geral -----
+  dash.draw('vg-hero', (el) => {
+    const d = ok('resumo'); if (!d || !d.length) return vazio(el); const r = d[0];
+    tile(el, {u: 'R$', v: int(r.patrimonio), d: CPF.brl(r.custo) + ' de custo · ' + CPF.brl(r.resultado) + ' de resultado', x: tick(r.custo / r.patrimonio, CPF.pct(r.resultado_pct, 1))});
+  });
+  dash.draw('vg-ativos', (el) => {
+    const d = ok('resumo'), a = ok('alocacao'); if (!d || !d.length || !a) return vazio(el);
+    tile(el, {v: pad2(d[0].n_ativos), s: '/ ' + pad2(a.length) + ' classes', x: segs(a.slice().sort((x, y) => y.saldo - x.saldo).map((c) => ({value: c.saldo})))});
+  });
+  dash.draw('vg-prov', (el) => {
+    const d = ok('resumo'); if (!d || !d.length) return vazio(el);
+    tile(el, {u: 'R$', v: int(d[0].proventos_12m), d: 'Média de ' + CPF.brl(d[0].proventos_media_12m) + ' por mês'});
+  });
+  dash.draw('vg-kpi', (el) => { const d = ok('resumo'); el.textContent = d && d.length ? int(d[0].proventos_12m) : '—'; });
+  const pn = document.getElementById('pend-n'); if (pn) pn.textContent = pad2(document.querySelectorAll('#g-pend li').length) + ' itens';
+
+  dash.draw('sp-cls', (el) => {
+    const a = ok('alocacao'); if (!a) return el.replaceChildren();
+    const peso = el.dataset.mode === 'peso';
+    lista(el, a.slice().sort((x, y) => y.saldo - x.saldo).map((c) => ({
+      icon: ICO[c.classe], title: c.classe, sub: c.n + (c.n > 1 ? ' ativos' : ' ativo'),
+      meta: peso ? delta(c.resultado_pct) : CPF.pct(c.peso, 1, false) + ' da carteira',
+      u: 'R$', v: int(peso ? c.saldo : c.resultado),
+      pill: peso ? pill(CPF.pct(c.peso, 1, false), 'accent') : pill(CPF.pct(c.resultado_pct, 1), c.resultado >= 0 ? 'ok' : 'bad'),
+    })), pad2(a.length) + ' classes');
+  });
+
+  // ----- Patrimônio -----
+  dash.draw('pt-hero', (el) => {
+    const d = ok('resumo'), a = ok('alocacao'); if (!d || !d.length || !a) return vazio(el);
+    tile(el, {u: 'R$', v: int(d[0].patrimonio), d: d[0].n_ativos + ' ativos em ' + a.length + ' classes',
+      x: segs(a.slice().sort((x, y) => y.saldo - x.saldo).slice(0, 3).map((c) => ({label: c.classe, value: c.saldo, text: compact(c.saldo)})))});
+  });
+  const ultimoMes = () => { const s = CP.pper; CP.pper = 'ALL'; const M = CPevol(); CP.pper = s; return M && M.length ? M[M.length - 1] : null; };
+  dash.draw('pt-aporte', (el) => {
+    const z = ultimoMes(); if (!z) return vazio(el);
+    tile(el, {u: 'R$', v: int(z.acA), d: 'Compras menos vendas, sem os proventos reinvestidos', x: segs([{value: Math.max(z.acA, 0)}, {value: Math.max(z.acR, 0), off: true}])});
+  });
+  dash.draw('pt-rend', (el) => {
+    const z = ultimoMes(); if (!z) return vazio(el);
+    tile(el, {u: 'R$', v: int(z.acR), d: 'Valorização mais proventos'});
+  });
+
+  // ----- Rentabilidade (segue período, moeda, seleção e ativo do gráfico) -----
+  const rsel = () => { const S = CPsel(); if (!S) return null; const f = (k) => S.conv(S.z, k, S.a); return {f, cart: f('carteira'), a: S.a, z: S.z}; };
+  dash.draw('rt-hero', (el) => {
+    const R = rsel(); if (!R) return vazio(el);
+    tile(el, {v: num(R.cart), s: '%', d: 'De ' + CPF.dt(R.a.semana) + ' a ' + CPF.dt(R.z.semana) + '. Aportes e vendas não contam como ganho; proventos contam.',
+      x: segs([['ibov', 'Ibovespa'], ['ipca6', 'IPCA + 6%'], ['selic', 'Selic']].map(([k, l]) => ({label: l, value: 1, text: CPF.pct(R.f(k), 1)})))});
+  });
+  const idx = (k) => (el) => {
+    const R = rsel(); if (!R) return vazio(el); const v = R.f(k);
+    tile(el, {v: num(v), s: '%', d: v == null ? '' : 'Carteira ' + pp(R.cart - v)});
+  };
+  dash.draw('rt-ibov', idx('ibov'));
+  dash.draw('rt-ipca6', idx('ipca6'));
+  dash.draw('sp-ind', (el) => {
+    const R = rsel(), P = CPrent(); if (!R || !P) return el.replaceChildren();
+    const its = P.act.map((s, i) => {
+      const v = R.f(s.k), dd = v == null ? null : v - R.cart;
+      return i === 0
+        ? {icon: 'wallet', title: s.n, sub: 'Sua carteira', v: num(v), s: '%', pill: pill('Referência')}
+        : {icon: s.k === 'ativo' ? 'circle-dollar-sign' : 'chart-line', title: s.n, sub: dd == null ? '' : 'Carteira ' + pp(-dd), v: num(v), s: '%',
+          pill: dd == null ? null : pill(dd <= 0 ? 'Abaixo da carteira' : 'Acima da carteira', dd <= 0 ? 'ok' : 'warn')};
+    });
+    lista(el, its, pad2(its.length) + ' séries');
+  });
+
+  // ----- Proventos (seguem o seletor de período) -----
+  const TIPOS = [['Rendimento', 'Rendimentos'], ['Dividendo', 'Dividendos'], ['JCP', 'JCP']];
+  dash.draw('pv-hero', (el) => {
+    const P = CPprov(); if (!P) return vazio(el);
+    const tot = d3.sum(P.sel, (r) => r.valor);
+    const t = TIPOS.map(([k, l]) => ({label: l, value: d3.sum(P.sel.filter((r) => r.tipo === k), (r) => r.valor)})).sort((a, b) => b.value - a.value).map((x) => ({...x, text: CPF.brl(x.value)}));
+    tile(el, {u: 'R$', v: int(tot), d: P.label, x: segs(t)});
+  });
+  dash.draw('pv-med-tile', (el) => {
+    const P = CPprov(); if (!P) return vazio(el);
+    tile(el, {u: 'R$', v: int(d3.sum(P.sel, (r) => r.valor) / Math.max(1, P.meses.length)), d: 'Por mês, no período escolhido'});
+  });
+  const receber = () => {
+    const d = ok('provisionados'); if (!d) return null;
+    const by = {};
+    d.forEach((r) => { const x = by[r.ativo] || (by[r.ativo] = {ativo: r.ativo, v: 0, data: ''}); x.v += +r.valor_bruto || 0; if (r.previsao_pagamento && (!x.data || r.previsao_pagamento < x.data)) x.data = r.previsao_pagamento; });
+    return Object.values(by).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+  };
+  dash.draw('pv-rec-tile', (el) => {
+    const R = receber(); if (!R) return vazio(el);
+    tile(el, {v: pad2(R.length), s: R.length === 1 ? 'ativo' : 'ativos', d: CPF.brl(d3.sum(R, (x) => x.v)) + ' provisionados, bruto'});
+  });
+  dash.draw('sp-rec', (el) => {
+    const R = receber(); if (!R) return el.replaceChildren();
+    const pa = ok('prov_ativo') || [], pos = ok('posicoes') || [];
+    const info = (a) => pa.find((x) => x.ativo === a) || pos.find((x) => x.ativo === a) || {};
+    lista(el, R.slice(0, 8).map((x) => { const i = info(x.ativo); return {
+      icon: ICO[i.classe] || 'clock', title: x.ativo, sub: i.classe || 'Provisionado', meta: /^\d{4}-\d\d-\d\d/.test(x.data) ? CPF.dt(x.data) : (i.dy != null ? 'DY ' + CPF.pct(i.dy, 1, false) : null),
+      u: 'R$', v: CPF.num(x.v), pill: pill('Provisionado', 'warn')}; }), pad2(R.length) + ' ativos');
+  });
+
+  // ----- Transações -----
+  const anoTx = (L) => CP.tano || L.reduce((m, l) => (l.data > m ? l.data : m), '').slice(0, 4);
+  dash.draw('tx-hero', (el) => {
+    const L = ok('lancamentos'); if (!L) return vazio(el);
+    const c = L.filter((l) => l.ordem === 'Compra').length, v = L.filter((l) => l.ordem === 'Venda').length, ini = L.reduce((m, l) => (l.data < m ? l.data : m), '9999').slice(0, 4);
+    tile(el, {v: L.length.toLocaleString('pt-BR'), s: 'no livro', d: 'Compras, vendas e eventos desde ' + ini,
+      x: segs([{label: 'Compras', value: c, text: c.toLocaleString('pt-BR')}, {label: 'Vendas', value: v, text: v.toLocaleString('pt-BR')}, {label: 'Eventos', value: L.length - c - v, text: (L.length - c - v).toLocaleString('pt-BR')}])});
+  });
+  const somaAno = (ordem) => (el) => {
+    const L = ok('lancamentos'); if (!L) return vazio(el);
+    const y = anoTx(L), sel = L.filter((l) => l.ordem === ordem && l.data.startsWith(y) && !USDCAT.includes(l.categoria));
+    tile(el, {l: (ordem === 'Compra' ? 'Comprado em ' : 'Vendido em ') + y, u: 'R$', v: int(d3.sum(sel, (l) => +l.total)), d: sel.length + (ordem === 'Compra' ? ' compras' : ' vendas') + ' em reais (exterior fora)'});
+  };
+  dash.draw('tx-comp', somaAno('Compra'));
+  dash.draw('tx-vend', somaAno('Venda'));
+  dash.draw('sp-ult', (el) => {
+    const L = ok('lancamentos'); if (!L) return el.replaceChildren();
+    const tone = (o) => (o === 'Compra' ? 'accent' : o === 'Venda' ? 'warn' : '');
+    const icon = (o) => (o === 'Compra' ? 'arrow-down-left' : o === 'Venda' ? 'arrow-up-right' : 'shuffle');
+    lista(el, L.slice().sort((a, b) => +b.seq - +a.seq).slice(0, 5).map((l) => ({
+      icon: icon(l.ordem), title: l.ativo, sub: l.categoria + ' · ' + l.corretora, meta: CPF.dt(l.data),
+      u: USDCAT.includes(l.categoria) ? 'US$' : 'R$', v: CPF.num(+l.total), pill: pill(l.ordem, tone(l.ordem))})), '5 de ' + L.length.toLocaleString('pt-BR'));
+  });
+
+  // ----- IR -----
+  const TOM = {'Isento': 'ok', 'Tributável': 'bad'};
+  const irAno = () => { const d = ok('ir_vendas'); if (!d) return null; return d.filter((r) => !CP.iano || CP.iano === '*' || r.mes.startsWith(CP.iano)); };
+  dash.draw('ir-hero', (el) => {
+    const d = ok('ir_vendas'); if (!d || !d.length) return vazio(el);
+    const u = d.slice().sort((a, b) => (a.mes < b.mes ? 1 : -1))[0];
+    tile(el, {l: 'Vendas de ações em ' + mesl(u.mes), u: 'R$', v: int(u.vendas_acoes), d: CPF.brl(u.vendas_acoes) + ' de R$ 20.000,00 isentos no mês',
+      x: tick(u.vendas_acoes / 20000, CPF.pct(u.vendas_acoes / 20000, 0, false))});
+  });
+  dash.draw('ir-trib', (el) => {
+    const d = irAno(); if (!d) return vazio(el);
+    const t = d.filter((r) => r.situacao === 'Tributável').length;
+    tile(el, {v: pad2(t), s: '/ ' + pad2(d.length), d: 'Meses com venda' + (CP.iano && CP.iano !== '*' ? ' em ' + CP.iano : ''), x: tick(d.length ? t / d.length : 0, t === 1 ? '1 mês' : t + ' meses')});
+  });
+  dash.draw('sp-sit', (el) => {
+    const d = irAno(); if (!d) return el.replaceChildren();
+    lista(el, d.slice(0, 12).map((r) => ({icon: 'calendar', title: mesl(r.mes), sub: 'Ganho em ações ' + CPF.brl(r.ganho_acoes), u: 'R$', v: int(r.vendas_acoes), pill: pill(r.situacao, TOM[r.situacao] || 'warn')})),
+      pad2(d.length) + (d.length === 1 ? ' mês' : ' meses'));
+  });
+})();
 </script>

@@ -4,120 +4,120 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Carteira</title>
-  <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef1f6" id="meta-cor">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Carteira">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    // Tema antes da pintura: claro por padrão, escuro se escolhido.
+    try { if (localStorage.getItem('carteira.tema') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { /* ignora */ }
+  </script>
+  <link rel="stylesheet" href="ds.css">
   <style>
-    /* Variáveis que o painel usa no Claude, recriadas aqui (claro e escuro). */
+    /* Nomes antigos que os gráficos do painel usam, apontados para os tokens do design system. */
     :root {
-      --color-fg: #1f1e1c; --color-fg-muted: #6b6862; --color-bg: #f7f6f3; --color-panel: #ffffff;
-      --color-border-line: #e4e1da; --color-ok: #2f7d4f; --color-warn: #a86a12; --color-bad: #b2412f;
-      --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-anthropic-serif: Georgia, "Times New Roman", serif;
-      --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 17px; --cds-font-size-title: 28px;
-      --cds-font-weight-medium: 600;
-      --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 18px; --cds-gap-xl: 28px;
-      --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 14px; --cds-pad-xl: 24px;
-      --cds-radius: 10px;
-      --cds-chart-muted: #c9c5bc; --cds-chart-grid: #ece9e3; --cds-chart-axis: #c9c5bc; --cds-chart-reference: #8f8b83;
-      --cds-chart-status-critical: #b2412f;
-      --cds-text-secondary: #6b6862; --cds-surface-popover: #ffffff; --cds-border: #e4e1da;
-      --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.12);
-      --cds-dur-slow: .3s; --cds-ease-out: cubic-bezier(.2,.8,.2,1);
-      --serie-1: #3b6fd8; --serie-2: #d9822b; --serie-3: #2f9e7a; --serie-4: #b5487a;
-      --serie-5: #7c5cd6; --serie-6: #b39b2a; --serie-7: #4aa3c7; --serie-8: #8a8a8a;
+      --color-fg: var(--text); --color-fg-muted: var(--text-muted); --color-bg: var(--surface-2); --color-panel: var(--surface-1);
+      --color-border-line: var(--border); --color-ok: var(--ok); --color-bad: var(--bad); --color-warn: var(--warn);
+      --cds-chart-axis: var(--chart-axis); --cds-chart-grid: var(--chart-grid); --cds-chart-muted: var(--chart-muted); --cds-chart-reference: var(--border-strong);
+      color-scheme: light;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --color-fg: #ecebe8; --color-fg-muted: #a29f98; --color-bg: #1c1b19; --color-panel: #262522;
-        --color-border-line: #3a3834; --color-ok: #6cc28f; --color-warn: #e0a54a; --color-bad: #ec7b66;
-        --cds-chart-muted: #55524c; --cds-chart-grid: #33312d; --cds-chart-axis: #55524c; --cds-chart-reference: #8f8b83;
-        --cds-chart-status-critical: #ec7b66;
-        --cds-text-secondary: #a29f98; --cds-surface-popover: #2f2e2a; --cds-border: #3a3834;
-        --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.5);
-        --serie-1: #7aa2f0; --serie-2: #f0a35a; --serie-3: #5cc4a0; --serie-4: #e07aa8;
-        --serie-5: #a58cf0; --serie-6: #d6be4f; --serie-7: #7cc5e3; --serie-8: #a8a8a8;
-      }
-    }
-    html, body { margin: 0; }
-    body {
-      background: var(--color-bg); color: var(--color-fg);
-      font: var(--cds-font-size-body)/1.45 var(--font-anthropic-sans);
-      -webkit-text-size-adjust: 100%;
-    }
-    .barra-app {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
-      padding: calc(6px + env(safe-area-inset-top)) 16px 6px;
-      background: var(--color-bg); border-bottom: 1px solid var(--color-border-line);
-    }
-    .barra-app .msg { flex: 1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .barra-app .msg.erro { color: var(--color-bad); }
-    .barra-app button {
-      font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg);
-      background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px;
-    }
+    [data-theme="dark"] { color-scheme: dark; }
     #dash-root [hidden] { display: none !important; }
-    .barra-app #btn-privado[aria-pressed=true] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
-    #dash-root { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); max-width: 1100px; margin: 0 auto; }
-    /* Ajustes de toque para telas pequenas, sem mexer no painel. */
+    button { -webkit-tap-highlight-color: transparent; }
+    .cp-btn:focus-visible, .side-pill:focus-visible, .side-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cp-side__brand img { width: 28px; height: 28px; border-radius: 50%; }
+    .cp-bnav .lb { display: none; }
+    .cp-bnav button[aria-current=page] .lb { display: inline; }
+    .side-card small.erro, #msg.erro { color: var(--bad); }
+    #msg { display: none; margin: 6px 0 0; font: var(--type-caption); color: var(--text-subtle); }
+    #btn-atualizar[aria-busy=true] .cp-icon { animation: gira 1s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    /* Diálogo nativo com a cara do cp-dlg */
+    dialog.cp-dlg__panel { margin: auto; max-height: calc(100dvh - 32px); overflow: auto; }
+    dialog.cp-dlg__panel::backdrop { background: var(--scrim); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .cp-dlg__body .info { font: var(--type-caption); color: var(--text-muted); min-height: 1em; }
+    .cp-dlg__foot label.cp-btn { cursor: pointer; }
+    @media (max-width: 860px) {
+      #msg { display: block; }
+      .cp-top { align-items: flex-start; }
+      .cp-top__actions .hide-sm { display: none; }
+    }
     @media (max-width: 600px) {
-      #dash-root .cp .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      #dash-root .cp .tabs::-webkit-scrollbar { display: none; }
-      #dash-root .cp .tabs button { white-space: nowrap; padding: 10px 12px; }
-      #dash-root .cp button.t { padding: 6px 12px; }
-      #dash-root .cp select, #dash-root .cp input[type=search] { font-size: 16px; }
+      dialog.cp-dlg__panel { margin: auto 0 0; width: 100%; max-width: none; border-radius: 28px 28px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+      input, select { font-size: 16px; }
     }
-    dialog {
-      border: 1px solid var(--color-border-line); border-radius: 14px; padding: 18px;
-      background: var(--color-panel); color: var(--color-fg); width: min(92vw, 420px);
-    }
-    dialog::backdrop { background: rgba(0,0,0,.4); }
-    dialog h2 { margin: 0 0 12px; font-size: 18px; }
-    dialog p { font-size: 14px; color: var(--color-fg-muted); margin: 6px 0 12px; text-align: justify; }
-    dialog label { display: block; font-size: 13px; color: var(--color-fg-muted); margin-bottom: 12px; }
-    dialog input[type=text] {
-      display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-size: 16px;
-      padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--color-bg); color: var(--color-fg);
-    }
-    dialog .botoes { display: flex; flex-direction: column; gap: 8px; }
-    dialog .botoes button, dialog .botoes label.btn {
-      font: inherit; font-size: 15px; text-align: center; padding: 10px; border-radius: 10px; margin: 0;
-      border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer;
-    }
-    dialog .botoes .principal { background: var(--serie-1); border-color: var(--serie-1); color: #fff; }
-    dialog .info { font-size: 12.5px; color: var(--color-fg-muted); margin-top: 12px; }
   </style>
 </head>
 <body>
-  <div class="barra-app">
-    <span id="msg" class="msg" role="status"></span>
-    <button id="btn-privado" type="button" aria-pressed="false" title="Ocultar valores em reais e quantidades">Ocultar</button>
-    <button id="btn-atualizar" type="button">Atualizar</button>
-    <button id="btn-dados" type="button">Dados</button>
+  <div class="app">
+    <aside class="app__side">
+      <nav class="cp-side" aria-label="Seções">
+        <div class="cp-side__brand"><img src="icons/icon.svg" alt="">Carteira Pessoal</div>
+        <button type="button" class="side-pill js-dados"><i class="cp-icon icon-database"></i><span id="side-pacote">Sem pacote importado</span><i class="cp-icon icon-chevron-down"></i></button>
+        <button type="button" class="cp-side__item" data-tab="geral"><i class="cp-icon icon-house"></i><span>Visão geral</span></button>
+        <button type="button" class="cp-side__item" data-tab="patrimonio"><i class="cp-icon icon-wallet"></i><span>Patrimônio</span></button>
+        <button type="button" class="cp-side__item" data-tab="rentabilidade"><i class="cp-icon icon-trending-up"></i><span>Rentabilidade</span></button>
+        <button type="button" class="cp-side__item" data-tab="proventos"><i class="cp-icon icon-coins"></i><span>Proventos</span></button>
+        <div class="cp-side__sep"></div>
+        <button type="button" class="cp-side__item" data-tab="transacoes"><i class="cp-icon icon-arrow-left-right"></i><span>Transações</span></button>
+        <button type="button" class="cp-side__item" data-tab="ir"><i class="cp-icon icon-landmark"></i><span>IR</span></button>
+        <div class="cp-side__foot">
+          <button type="button" class="cp-side__item js-privado" aria-pressed="false"><i class="cp-icon icon-eye-off"></i><span>Ocultar valores</span></button>
+          <button type="button" class="cp-side__item js-dados"><i class="cp-icon icon-database"></i><span>Dados do app</span></button>
+          <button type="button" class="side-card js-atualizar"><span class="side-card__av"><i class="cp-icon icon-refresh-cw"></i></span><span class="side-card__t"><span>Cotações</span><small id="msg-side">—</small></span></button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="app__main">
+      <header class="cp-top">
+        <div>
+          <h1 class="cp-top__title" id="titulo">Visão geral</h1>
+          <p class="cp-top__sub" id="subtitulo">Sua carteira, num relance.</p>
+          <p id="msg" role="status"></p>
+        </div>
+        <div class="cp-top__actions">
+          <span class="status" id="msg-top"></span>
+          <button type="button" class="cp-btn cp-btn--sm cp-btn--icon show-sm js-privado" id="btn-privado" aria-pressed="false" aria-label="Ocultar valores"><i class="cp-icon icon-eye-off"></i></button>
+          <button type="button" class="cp-btn cp-btn--sm cp-btn--icon show-sm js-dados" id="btn-dados" aria-label="Dados do app"><i class="cp-icon icon-database"></i></button>
+          <button type="button" class="cp-btn cp-btn--sm" id="btn-tema"><i class="cp-icon icon-moon"></i><span class="hide-sm">Escuro</span></button>
+          <button type="button" class="cp-btn cp-btn--sm cp-btn--primary js-atualizar" id="btn-atualizar"><i class="cp-icon icon-refresh-cw"></i><span>Atualizar</span></button>
+        </div>
+      </header>
+      <div id="dash-root"></div>
+    </main>
+
+    <nav class="app__bnav cp-bnav cp-bnav--fixed" aria-label="Seções">
+      <button type="button" data-tab="geral" aria-label="Visão geral"><i class="cp-icon icon-house"></i><span class="lb">Visão geral</span></button>
+      <button type="button" data-tab="patrimonio" aria-label="Patrimônio"><i class="cp-icon icon-wallet"></i><span class="lb">Patrimônio</span></button>
+      <button type="button" data-tab="rentabilidade" aria-label="Rentabilidade"><i class="cp-icon icon-trending-up"></i><span class="lb">Rentab.</span></button>
+      <button type="button" data-tab="proventos" aria-label="Proventos"><i class="cp-icon icon-coins"></i><span class="lb">Proventos</span></button>
+      <button type="button" data-tab="transacoes" aria-label="Transações"><i class="cp-icon icon-arrow-left-right"></i><span class="lb">Transações</span></button>
+      <button type="button" data-tab="ir" aria-label="IR"><i class="cp-icon icon-landmark"></i><span class="lb">IR</span></button>
+    </nav>
   </div>
 
-  <div id="dash-root"></div>
-
-  <dialog id="dlg-dados">
-    <h2>Dados do app</h2>
-    <p>Lançamentos, proventos e renda fixa ficam só neste aparelho, no pacote que você importa aqui. As cotações vêm da planilha a cada atualização.</p>
-    <label>Planilha de cotações (link ou ID)
-      <input id="inp-sheet" type="text" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…">
-    </label>
-    <div class="botoes">
-      <label class="btn principal">Importar pacote de dados (.json)
+  <dialog id="dlg-dados" class="cp-dlg__panel" aria-labelledby="dlg-titulo">
+    <div class="cp-dlg__head">
+      <h2 class="cp-dlg__title" id="dlg-titulo">Dados do app</h2>
+      <button type="button" class="cp-btn cp-btn--sm cp-btn--icon cp-btn--ghost" id="btn-fechar" aria-label="Fechar"><i class="cp-icon icon-x"></i></button>
+    </div>
+    <div class="cp-dlg__body">
+      <p>Lançamentos, proventos e renda fixa ficam só neste aparelho, no pacote que você importa aqui. As cotações vêm da planilha a cada atualização.</p>
+      <label class="cp-field">Planilha de cotações (link ou ID)
+        <input class="cp-input" id="inp-sheet" type="text" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…">
+      </label>
+      <div id="info-dados" class="info"></div>
+    </div>
+    <div class="cp-dlg__foot">
+      <label class="cp-btn cp-btn--primary cp-btn--block"><i class="cp-icon icon-upload"></i>Importar pacote de dados (.json)
         <input id="inp-pacote" type="file" accept="application/json,.json" hidden>
       </label>
-      <button id="btn-salvar" type="button">Salvar planilha e atualizar</button>
-      <button id="btn-fechar" type="button">Fechar</button>
+      <button type="button" class="cp-btn cp-btn--block" id="btn-salvar">Salvar planilha e atualizar</button>
     </div>
-    <div id="info-dados" class="info"></div>
   </dialog>
 
   <script src="vendor/d3.min.js"></script>
@@ -125,9 +125,42 @@
   <script>
   (async () => {
     const app = window.CarteiraApp;
-    const msg = document.getElementById('msg');
     const dlg = document.getElementById('dlg-dados');
-    const status = (t, erro) => { msg.textContent = t || ''; msg.classList.toggle('erro', !!erro); };
+    const $$ = (s) => document.querySelectorAll(s);
+    const status = (t, erro) => {
+      ['msg', 'msg-side', 'msg-top'].forEach((id) => { const e = document.getElementById(id); e.textContent = t || ''; e.classList.toggle('erro', !!erro); });
+    };
+
+    /* ---------- títulos das seções ---------- */
+    const SECOES = {
+      geral: ['Visão geral', 'Sua carteira, num relance.'],
+      patrimonio: ['Patrimônio', 'Evolução, classes e posições.'],
+      rentabilidade: ['Rentabilidade', 'A carteira contra os índices, semana a semana.'],
+      proventos: ['Proventos', 'Dividendos, JCP e rendimentos recebidos.'],
+      transacoes: ['Transações', 'Compras, vendas e eventos, como no livro de lançamentos.'],
+      ir: ['IR', 'Vendas, limite de isenção e preço médio.'],
+    };
+    window.addEventListener('cp-aba', (e) => {
+      const s = SECOES[e.detail] || SECOES.geral;
+      document.getElementById('titulo').textContent = s[0];
+      document.getElementById('subtitulo').textContent = s[1];
+      document.title = s[0] + ' · Carteira';
+    });
+
+    /* ---------- tema claro/escuro ---------- */
+    const btnTema = document.getElementById('btn-tema');
+    function tema(escuro, salvar) {
+      if (escuro) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+      btnTema.replaceChildren();
+      const i = document.createElement('i'); i.className = 'cp-icon icon-' + (escuro ? 'sun' : 'moon');
+      const t = document.createElement('span'); t.className = 'hide-sm'; t.textContent = escuro ? 'Claro' : 'Escuro';
+      btnTema.append(i, t);
+      btnTema.setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
+      document.getElementById('meta-cor').content = escuro ? '#04060b' : '#eef1f6';
+      if (salvar) { try { localStorage.setItem('carteira.tema', escuro ? 'dark' : 'light'); } catch (e) { /* ignora */ } }
+    }
+    tema(document.documentElement.dataset.theme === 'dark', false);
+    btnTema.onclick = () => tema(document.documentElement.dataset.theme !== 'dark', true);
 
     const extraiId = (s) => {
       const t = String(s || '').trim();
@@ -137,23 +170,31 @@
 
     async function infoDados() {
       const p = await app.ler('pacote');
-      document.getElementById('info-dados').textContent = p
-        ? `Pacote importado: gerado em ${p.gerado.split('-').reverse().join('/')}.`
-        : 'Nenhum pacote importado ainda.';
+      const data = p ? p.gerado.split('-').reverse().join('/') : '';
+      document.getElementById('info-dados').textContent = p ? `Pacote importado: gerado em ${data}.` : 'Nenhum pacote importado ainda.';
+      document.getElementById('side-pacote').textContent = p ? 'Pacote de ' + data : 'Sem pacote importado';
       document.getElementById('inp-sheet').value = (await app.ler('sheetId')) || (p && p.sheetId) || '';
     }
 
+    let atualizando = false;
     async function atualizar() {
+      if (atualizando) return;
+      atualizando = true;
+      document.getElementById('btn-atualizar').setAttribute('aria-busy', 'true');
       status('Atualizando cotações…');
-      const { falhas } = await app.atualizar();
-      if (falhas.length) status('Cotações não atualizadas (' + falhas[0] + '). Mostrando as últimas salvas.', true);
-      else status('Cotações de ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }));
+      try {
+        const { falhas } = await app.atualizar();
+        if (falhas.length) status('Cotações não atualizadas (' + falhas[0] + '). Mostrando as últimas salvas.', true);
+        else status('Cotações de ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }));
+      } finally {
+        atualizando = false;
+        document.getElementById('btn-atualizar').removeAttribute('aria-busy');
+      }
     }
 
     /* ---------- Modo privado: esconde valores em R$/US$ e quantidades, mantém percentuais ---------- */
     const privado = (() => {
       const root = document.getElementById('dash-root');
-      const btn = document.getElementById('btn-privado');
       const originais = new WeakMap(); // nó de texto -> {orig, mask}
       const DINHEIRO = /(?:[-−]\s?)?(R|US)\$\s?[-−]?\d[\d.,]*(?:\s?(?:mi|mil|bi)\b)?/g;
       let ligado = false;
@@ -174,8 +215,11 @@
 
       function mascarar(alvo = root) {
         for (const no of textos(alvo)) {
-          if (no.parentNode && no.parentNode.nodeName === 'SCRIPT') continue;
+          const pai = no.parentNode;
+          if (!pai || pai.nodeName === 'SCRIPT') continue;
           const v = no.nodeValue;
+          // Números grandes dos cartões vêm sem "R$" no mesmo texto (a unidade fica ao lado): marcados com .priv.
+          if (pai.closest && pai.closest('.priv')) { if (/\d/.test(v)) trocar(no, '•••'); continue; }
           if (/\$\s?[-−]?\d/.test(v)) trocar(no, v.replace(DINHEIRO, (_, m) => m + '$ •••'));
         }
         // Colunas de quantidade ("Qtd.", "Qtd. hoje"…) revelam o tamanho da posição;
@@ -211,18 +255,23 @@
       }).observe(root, { childList: true, subtree: true, characterData: true });
 
       function aplicar() {
-        btn.setAttribute('aria-pressed', String(ligado));
-        btn.textContent = ligado ? 'Mostrar' : 'Ocultar';
+        $$('.js-privado').forEach((b) => {
+          b.setAttribute('aria-pressed', String(ligado));
+          b.setAttribute('aria-label', ligado ? 'Mostrar valores' : 'Ocultar valores');
+          const i = b.querySelector('.cp-icon'); if (i) i.className = 'cp-icon icon-' + (ligado ? 'eye' : 'eye-off');
+          const s = b.querySelector('span'); if (s) s.textContent = ligado ? 'Mostrar valores' : 'Ocultar valores';
+        });
         if (ligado) mascarar(); else restaurar();
         try { localStorage.setItem('carteira.privado', ligado ? '1' : '0'); } catch (e) { /* ignora */ }
       }
-      btn.onclick = () => { ligado = !ligado; aplicar(); };
+      $$('.js-privado').forEach((b) => { b.onclick = () => { ligado = !ligado; aplicar(); }; });
       return { aplicar };
     })();
 
-    document.getElementById('btn-atualizar').onclick = atualizar;
-    document.getElementById('btn-dados').onclick = async () => { await infoDados(); dlg.showModal(); };
+    $$('.js-atualizar').forEach((b) => { b.onclick = atualizar; });
+    $$('.js-dados').forEach((b) => { b.onclick = async () => { await infoDados(); dlg.showModal(); }; });
     document.getElementById('btn-fechar').onclick = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     document.getElementById('btn-salvar').onclick = async () => {
       const id = extraiId(document.getElementById('inp-sheet').value);
       if (!id) { document.getElementById('info-dados').textContent = 'Link ou ID da planilha inválido.'; return; }
@@ -248,7 +297,8 @@
       const html = await (await fetch('painel.html')).text();
       const pacote = await app.iniciar(html);
       privado.aplicar();
-      if (!pacote) { status('Toque em “Dados” e importe seu pacote.', true); await infoDados(); dlg.showModal(); }
+      await infoDados();
+      if (!pacote) { status('Toque em Dados e importe seu pacote.', true); dlg.showModal(); }
       else atualizar();
     } catch (err) {
       status('Falha ao abrir o painel: ' + err.message, true);
